@@ -2,7 +2,13 @@
 
 Пиши игры для MineLand Creative+ в файлах `.cp`. MLCT+ подскажет названия действий в VS Code, найдёт ошибки и соберёт JSON для переноса на плот.
 
-**[Скачать MLCT+ 13.1.0 для VS Code](https://raw.githubusercontent.com/NeilAvgust/MLCT-Plus/main/mineland-creative-plus-13.1.0.vsix)** · VS Code 1.90 или новее · Minecraft Java 1.21.11
+**[Скачать MLCT+ 13.2.0 для VS Code](https://raw.githubusercontent.com/NeilAvgust/MLCT-Plus/main/mineland-creative-plus-13.2.0.vsix)** · VS Code 1.90 или новее · Minecraft Java 1.21.11
+
+## Что нового в 13.2
+
+За одно действие можно прочитать до 16 значений по индексам или разложить до 27 элементов списка по переменным. В [примерах коллекций](docs/collections.md#несколько-результатов-одним-действием) показаны пропуски, вложенные списки, замена значения и перемешивание словаря.
+
+В [справочник](docs/generated/api.md) добавлены 66 событий, 53 игровых значения и 6 действий жителей. Для новых событий пока неизвестны точная выборка, возможность отмены и полный набор полей. [Как пользоваться новыми блоками](docs/api.md#creative-plus-cp28).
 
 ## Установка
 

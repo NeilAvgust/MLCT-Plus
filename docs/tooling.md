@@ -31,7 +31,7 @@
 
 ## Папка расширения
 
-Для обычной работы достаточно VS Code. В палитре выбери **Extensions: Open Extensions Folder**. Найди папку `creative-plus-local.mineland-creative-plus-13.1.0`. Внутри лежат `README.md`, `docs`, `example.cp`, `resources/LLM.txt` и `src/cli.js`. Копируй примеры в свою папку, чтобы обновление расширения не затронуло твою игру.
+Для обычной работы достаточно VS Code. В палитре выбери **Extensions: Open Extensions Folder**. Найди папку `creative-plus-local.mineland-creative-plus-13.2.0`. Внутри лежат `README.md`, `docs`, `example.cp`, `resources/LLM.txt`, `resources/CP28.txt` и `src/cli.js`. Копируй примеры в свою папку, чтобы обновление расширения не затронуло твою игру.
 
 ## Терминал
 
@@ -40,7 +40,7 @@
 Для обычной установки в Windows задай путь в PowerShell.
 
 ```powershell
-$extension = Join-Path $env:USERPROFILE '.vscode/extensions/creative-plus-local.mineland-creative-plus-13.1.0'
+$extension = Join-Path $env:USERPROFILE '.vscode/extensions/creative-plus-local.mineland-creative-plus-13.2.0'
 $cli = Join-Path $extension 'src/cli.js'
 Test-Path -LiteralPath $cli
 ```
@@ -50,7 +50,7 @@ Test-Path -LiteralPath $cli
 Для macOS и Linux в обычном профиле используй оболочку sh или bash.
 
 ```sh
-cli="$HOME/.vscode/extensions/creative-plus-local.mineland-creative-plus-13.1.0/src/cli.js"
+cli="$HOME/.vscode/extensions/creative-plus-local.mineland-creative-plus-13.2.0/src/cli.js"
 ```
 
 Следующие команды подходят для обеих оболочек. В новом окне сначала снова задай путь. Для примера возьми `main.cp` из [первого урока](../README.md#первый-прыжок).

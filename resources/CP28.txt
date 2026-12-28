@@ -1,0 +1,742 @@
+## Creative+ CP28C through CP28E — local supplement from server checks and in-game probes
+Required inputs follow the DSL calling convention. Unknown event context and ANY value results are provisional.
+The event and value IDs come from Creative+ exports. Trading slot names and marker ranges come from server validation.
+CP28E: LIST_GET_VALUES, LIST_UNPACK and DICT_GET_VALUES_BY_INDEX share nested lists with the source.
+On a numeric miss the scalar address receives 0 and a pre-existing list under the same name survives.
+In each indexed read all misses share the same list supplied as the default.
+
+### LIST_GET_VALUES
+kind: action | category: LIST | targets: none (runs once per selected target)
+Reads several list positions in one action.
+args:
+- list (LIST): source list. Required.
+- default (ANY): value for a missing element. Default: 0.
+- variables (VARIABLE, up to 16 values): output addresses in index order. Required.
+- indexes (NUMBER, up to 16 values): positions starting at 1. Repeated positions are allowed. Required.
+notes:
+- A null output keeps its place in the group. A missing or null index writes the default to the corresponding output. Extra indexes are ignored.
+example: {"action":"LIST_GET_VALUES","args":{"list":{"var":"xs"},"variables":[{"var":"first"},{"var":"third"}],"indexes":[1,3]}}
+
+### LIST_UNPACK
+kind: action | category: LIST | targets: none (runs once per selected target)
+Writes successive list elements to output addresses.
+args:
+- list (LIST): source list. Required.
+- variables (VARIABLE, up to 27 values): output addresses in list order. Required.
+notes:
+- A null output skips one element. Missing elements write 0.
+example: {"action":"LIST_UNPACK","args":{"list":{"var":"xs"},"variables":[{"var":"first"},{"var":"second"}]}}
+
+### DICT_GET_VALUES_BY_INDEX
+kind: action | category: VARIABLE_DICT | targets: none (runs once per selected target)
+Reads several values by position in the dictionary.
+args:
+- dict (MAP): source dictionary. Required.
+- default (ANY): value for a missing entry. Default: 0.
+- variables (VARIABLE, up to 16 values): output addresses in index order. Required.
+- indexes (NUMBER, up to 16 values): positions starting at 1. Repeated positions are allowed. Required.
+notes:
+- A missing or null index writes the default to the corresponding output. Extra indexes are ignored.
+example: {"action":"DICT_GET_VALUES_BY_INDEX","args":{"dict":{"var":"scores"},"variables":[{"var":"first"},{"var":"third"}],"indexes":[1,3]}}
+
+### LIST_CHUNK
+kind: action | category: LIST | targets: none (runs once per selected target)
+Splits a list into successive lists of the given size, keeping a shorter last part.
+args:
+- output (LIST): destination for the list of lists. Required.
+- list (LIST): source list. Required.
+- size (NUMBER): number of elements per part. Use a positive size. Required.
+example: {"action":"LIST_CHUNK","args":{"output":{"var":"parts"},"list":{"var":"xs"},"size":2}}
+
+### LIST_FLATTEN
+kind: action | category: LIST | targets: none (runs once per selected target)
+Expands nested lists while retaining element order.
+args:
+- output (LIST): destination list. Required.
+- list (LIST): source list. Required.
+markers:
+- deep: 0 = one level (default), 1 = all levels
+example: {"action":"LIST_FLATTEN","args":{"output":{"var":"flat"},"list":{"var":"parts"}},"switches":{"deep":1}}
+
+### DICT_REPLACE
+kind: action | category: VARIABLE_DICT | targets: none (runs once per selected target)
+Replaces a value only if the key exists. A missing key leaves both the dictionary and previous unchanged.
+args:
+- previous (VARIABLE): optional address for the old value.
+- dict (MAP): dictionary variable to change. Required.
+- key (ANY): key to look up. Required.
+- value (ANY): value to store. Required.
+example: {"action":"DICT_REPLACE","args":{"previous":{"var":"old"},"dict":{"var":"scores"},"key":"b","value":77}}
+
+### DICT_RANDOM_ENTRY
+kind: action | category: VARIABLE_DICT | targets: none (runs once per selected target)
+Reads the key and value of a single random entry. An empty dictionary leaves both outputs unchanged.
+args:
+- dict (MAP): source dictionary. Required.
+- key (VARIABLE): output address for the key.
+- value (VARIABLE): output address for the value.
+example: {"action":"DICT_RANDOM_ENTRY","args":{"dict":{"var":"scores"},"key":{"var":"k"},"value":{"var":"v"}}}
+
+### DICT_REVERSE
+kind: action | category: VARIABLE_DICT | targets: none (runs once per selected target)
+Reverses entry order while keeping keys paired with their values.
+args:
+- input_dict (MAP): source dictionary. Required.
+- output_dict (MAP): destination dictionary, possibly the source itself. Required.
+example: {"action":"DICT_REVERSE","args":{"input_dict":{"var":"scores"},"output_dict":{"var":"result"}}}
+
+### DICT_SHUFFLE
+kind: action | category: VARIABLE_DICT | targets: none (runs once per selected target)
+Shuffles entry order while keeping keys paired with their values.
+args:
+- input_dict (MAP): source dictionary. Required.
+- output_dict (MAP): destination dictionary, possibly the source itself. Required.
+example: {"action":"DICT_SHUFFLE","args":{"input_dict":{"var":"scores"},"output_dict":{"var":"result"}}}
+
+### ENTITY_VILLAGER_TRADE
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Игрок торгуется с жителем. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_VILLAGER_TRADE","nodes":[]}
+
+### PLAYER_CHANGE_BEACON_EFFECT
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок меняет эффекты маяка. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_CHANGE_BEACON_EFFECT","nodes":[]}
+
+### PLAYER_ELYTRA_BOOST
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок ускоряется на элитрах. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_ELYTRA_BOOST","nodes":[]}
+
+### PLAYER_ENCHANT_ITEM
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок зачаровывает предмет. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_ENCHANT_ITEM","nodes":[]}
+
+### PLAYER_FLOWER_POT_PLACE
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок кладёт растение в горшок. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_FLOWER_POT_PLACE","nodes":[]}
+
+### PLAYER_FLOWER_POT_REMOVE
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок забирает растение из горшка. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_FLOWER_POT_REMOVE","nodes":[]}
+
+### PLAYER_HARVEST_BLOCK
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок собирает урожай с блока. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_HARVEST_BLOCK","nodes":[]}
+
+### PLAYER_ITEM_COOLDOWN
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Предмет игрока получает перезарядку. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_ITEM_COOLDOWN","nodes":[]}
+
+### PLAYER_ITEM_FRAME_CHANGE
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок изменяет содержимое рамки. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_ITEM_FRAME_CHANGE","nodes":[]}
+
+### PLAYER_LECTERN_PAGE_CHANGE
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок перелистывает книгу на кафедре. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_LECTERN_PAGE_CHANGE","nodes":[]}
+
+### PLAYER_LOOM_PATTERN_SELECT
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок выбирает узор на ткацком станке. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_LOOM_PATTERN_SELECT","nodes":[]}
+
+### PLAYER_MAP_FILLED
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок создаёт заполненную карту. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_MAP_FILLED","nodes":[]}
+
+### PLAYER_NAME_ENTITY
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок называет сущность биркой. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_NAME_ENTITY","nodes":[]}
+
+### PLAYER_OPEN_SIGN
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок открывает редактор таблички. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_OPEN_SIGN","nodes":[]}
+
+### PLAYER_PREPARE_ANVIL
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Подготавливается результат обработки предмета на наковальне. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_PREPARE_ANVIL","nodes":[]}
+
+### PLAYER_PREPARE_ENCHANT
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Подготавливаются варианты зачарования предмета. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_PREPARE_ENCHANT","nodes":[]}
+
+### PLAYER_PREPARE_GRINDSTONE
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Подготавливается результат обработки предмета на точиле. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_PREPARE_GRINDSTONE","nodes":[]}
+
+### PLAYER_RIPTIDE
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок совершает рывок трезубцем. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_RIPTIDE","nodes":[]}
+
+### PLAYER_SHEAR_BLOCK
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок использует ножницы на блоке. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_SHEAR_BLOCK","nodes":[]}
+
+### PLAYER_SMITH_ITEM
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок создаёт предмет на кузнечном столе. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_SMITH_ITEM","nodes":[]}
+
+### PLAYER_START_SPECTATING
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок начинает наблюдение за сущностью. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_START_SPECTATING","nodes":[]}
+
+### PLAYER_STONECUTTER_SELECT
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок выбирает предмет в камнерезе. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_STONECUTTER_SELECT","nodes":[]}
+
+### PLAYER_STOP_SPECTATING
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок прекращает наблюдение за сущностью. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_STOP_SPECTATING","nodes":[]}
+
+### PLAYER_STOP_USING_ITEM
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок прекращает использование предмета. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_STOP_USING_ITEM","nodes":[]}
+
+### PLAYER_TAKE_LECTERN_BOOK
+event | category: PLAYER_EVENT | default target: unknown | cancellable: unknown
+Игрок забирает книгу с кафедры. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLAYER_TAKE_LECTERN_BOOK","nodes":[]}
+
+### ENTITY_CREEPER_EXTINGUISH
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Подрыв крипера останавливается. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_CREEPER_EXTINGUISH","nodes":[]}
+
+### ENTITY_CREEPER_IGNITE
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Крипера поджигают. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_CREEPER_IGNITE","nodes":[]}
+
+### ENTITY_ENDERMAN_ATTACK_PLAYER
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Эндермен реагирует на взгляд игрока. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_ENDERMAN_ATTACK_PLAYER","nodes":[]}
+
+### ENTITY_ENTER_LOVE_MODE
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Животное становится готово к размножению. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_ENTER_LOVE_MODE","nodes":[]}
+
+### ENTITY_FERTILIZE_EGG
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Животное оплодотворяется. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_FERTILIZE_EGG","nodes":[]}
+
+### ENTITY_LOAD_CROSSBOW
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Сущность заряжает арбалет. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_LOAD_CROSSBOW","nodes":[]}
+
+### ENTITY_POSE_CHANGE
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Сущность меняет позу. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_POSE_CHANGE","nodes":[]}
+
+### ENTITY_POTION_EFFECT
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+У сущности изменяется эффект зелья. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_POTION_EFFECT","nodes":[]}
+
+### ENTITY_SHULKER_DUPLICATE
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Шалкер создаёт копию. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_SHULKER_DUPLICATE","nodes":[]}
+
+### ENTITY_SLIME_SPLIT
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Слизень разделяется. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_SLIME_SPLIT","nodes":[]}
+
+### ENTITY_SPELL_CAST
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Сущность применяет заклинание. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_SPELL_CAST","nodes":[]}
+
+### ENTITY_START_GLIDING
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Сущность начинает планировать. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_START_GLIDING","nodes":[]}
+
+### ENTITY_STOP_GLIDING
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Сущность прекращает планировать. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_STOP_GLIDING","nodes":[]}
+
+### ENTITY_TRANSFORM
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Сущность превращается. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_TRANSFORM","nodes":[]}
+
+### ENTITY_TURTLE_LAY_EGG
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Черепаха откладывает яйца. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_TURTLE_LAY_EGG","nodes":[]}
+
+### ENTITY_VILLAGER_CAREER_CHANGE
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Житель меняет профессию. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_VILLAGER_CAREER_CHANGE","nodes":[]}
+
+### ENTITY_WARDEN_ANGER_CHANGE
+event | category: ENTITY_EVENT | default target: unknown | cancellable: unknown
+Варден меняет уровень злости. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"ENTITY_WARDEN_ANGER_CHANGE","nodes":[]}
+
+### PLOT_BEACON_ACTIVATE
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Маяк активируется. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_BEACON_ACTIVATE","nodes":[]}
+
+### PLOT_BEACON_DEACTIVATE
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Маяк деактивируется. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_BEACON_DEACTIVATE","nodes":[]}
+
+### PLOT_BELL_RING
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Колокол звонит. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_BELL_RING","nodes":[]}
+
+### PLOT_BLOCK_DISPENSE_LOOT
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Блок выдаёт награду. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_BLOCK_DISPENSE_LOOT","nodes":[]}
+
+### PLOT_BLOCK_FAILED_DISPENSE
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Раздатчик не смог выдать предмет. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_BLOCK_FAILED_DISPENSE","nodes":[]}
+
+### PLOT_BLOCK_FERTILIZE
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Блок удобряется костной мукой. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_BLOCK_FERTILIZE","nodes":[]}
+
+### PLOT_BREWING_START
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Зельеварка начинает варение. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_BREWING_START","nodes":[]}
+
+### PLOT_CAMPFIRE_COOK
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Костёр завершает приготовление. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_CAMPFIRE_COOK","nodes":[]}
+
+### PLOT_CAMPFIRE_START_COOK
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Костёр начинает приготовление. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_CAMPFIRE_START_COOK","nodes":[]}
+
+### PLOT_COMPOST_ITEM
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Воронка заполняет компостер. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_COMPOST_ITEM","nodes":[]}
+
+### PLOT_CRAFTER_CRAFT
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Сборщик создаёт предмет. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_CRAFTER_CRAFT","nodes":[]}
+
+### PLOT_DISPENSE_ARMOR
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Раздатчик надевает снаряжение на сущность. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_DISPENSE_ARMOR","nodes":[]}
+
+### PLOT_FURNACE_START_SMELT
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Печь начинает переплавку. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_FURNACE_START_SMELT","nodes":[]}
+
+### PLOT_LOOT_GENERATE
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+В контейнере создаются предметы по таблице добычи. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_LOOT_GENERATE","nodes":[]}
+
+### PLOT_MOISTURE_CHANGE
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Изменяется влажность грядки. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_MOISTURE_CHANGE","nodes":[]}
+
+### PLOT_REDSTONE_CHANGE
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Изменяется сила сигнала редстоуна. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_REDSTONE_CHANGE","nodes":[]}
+
+### PLOT_SCULK_BLOOM
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Катализатор распространяет скалк. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_SCULK_BLOOM","nodes":[]}
+
+### PLOT_SCULK_RECEIVE_VIBRATION
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Скалк получает вибрацию. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_SCULK_RECEIVE_VIBRATION","nodes":[]}
+
+### PLOT_SHEAR_ENTITY
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Раздатчик стрижёт сущность. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_SHEAR_ENTITY","nodes":[]}
+
+### PLOT_SPONGE_ABSORB
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Губка впитывает воду. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_SPONGE_ABSORB","nodes":[]}
+
+### PLOT_TARGET_HIT
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Снаряд попадает в мишень. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_TARGET_HIT","nodes":[]}
+
+### PLOT_TNT_PRIME
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Динамит активируется. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_TNT_PRIME","nodes":[]}
+
+### PLOT_VAULT_DISPLAY_ITEM
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Хранилище меняет показываемый предмет. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_VAULT_DISPLAY_ITEM","nodes":[]}
+
+### PLOT_VAULT_STATE_CHANGE
+event | category: PLOT_EVENT | default target: unknown | cancellable: unknown
+Хранилище меняет состояние. Цель, отменяемость и набор данных события пока не подтверждены.
+example: {"kind":"event","event":"PLOT_VAULT_STATE_CHANGE","nodes":[]}
+
+### EVENT_ENCHANTMENTS
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Добавляемые зачарования. Тип результата пока не подтверждён.
+example: {"val":"EVENT_ENCHANTMENTS"}
+
+### EVENT_ENCHANT_BONUS
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Бонус книжных полок. Тип результата пока не подтверждён.
+example: {"val":"EVENT_ENCHANT_BONUS"}
+
+### EVENT_ENCHANT_OFFERS
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Предложения зачарования. Тип результата пока не подтверждён.
+example: {"val":"EVENT_ENCHANT_OFFERS"}
+
+### EVENT_OLD_EQUIPMENT
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Прежнее снаряжение. Тип результата пока не подтверждён.
+example: {"val":"EVENT_OLD_EQUIPMENT"}
+
+### EVENT_NEW_PROFESSION
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Новая профессия жителя. Тип результата пока не подтверждён.
+example: {"val":"EVENT_NEW_PROFESSION"}
+
+### EVENT_NEW_EQUIPMENT
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Новое снаряжение. Тип результата пока не подтверждён.
+example: {"val":"EVENT_NEW_EQUIPMENT"}
+
+### EVENT_ENCHANT_HINT
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Подсказка зачарования. Тип результата пока не подтверждён.
+example: {"val":"EVENT_ENCHANT_HINT"}
+
+### EVENT_OLD_ANGER
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Прежний уровень злости вардена. Тип результата пока не подтверждён.
+example: {"val":"EVENT_OLD_ANGER"}
+
+### EVENT_ENCHANT_HINT_LEVEL
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Уровень зачарования в подсказке. Тип результата пока не подтверждён.
+example: {"val":"EVENT_ENCHANT_HINT_LEVEL"}
+
+### EVENT_ENCHANT_COST
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Требование к уровню опыта зачарования. Тип результата пока не подтверждён.
+example: {"val":"EVENT_ENCHANT_COST"}
+
+### EVENT_NEW_ANGER
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Новый уровень злости вардена. Тип результата пока не подтверждён.
+example: {"val":"EVENT_NEW_ANGER"}
+
+### EVENT_SPELL
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Заклинание сущности. Тип результата пока не подтверждён.
+example: {"val":"EVENT_SPELL"}
+
+### EVENT_ENCHANT_BUTTON
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Выбранный вариант зачарования. Тип результата пока не подтверждён.
+example: {"val":"EVENT_ENCHANT_BUTTON"}
+
+### EVENT_AFFECTED_BLOCKS
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Затронутые блоки. Тип результата пока не подтверждён.
+example: {"val":"EVENT_AFFECTED_BLOCKS"}
+
+### EVENT_BANNER_PATTERN
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Узор знамени. Тип результата пока не подтверждён.
+example: {"val":"EVENT_BANNER_PATTERN"}
+
+### EVENT_BREW_TIME
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Время варения. Тип результата пока не подтверждён.
+example: {"val":"EVENT_BREW_TIME"}
+
+### EVENT_COMPOST_LEVEL_INCREASE
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Увеличение уровня компостера. Тип результата пока не подтверждён.
+example: {"val":"EVENT_COMPOST_LEVEL_INCREASE"}
+
+### EVENT_COOK_TIME
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Время приготовления. Тип результата пока не подтверждён.
+example: {"val":"EVENT_COOK_TIME"}
+
+### EVENT_COOLDOWN_GROUP
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Группа перезарядки. Тип результата пока не подтверждён.
+example: {"val":"EVENT_COOLDOWN_GROUP"}
+
+### EVENT_EGG_COUNT
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Количество откладываемых яиц. Тип результата пока не подтверждён.
+example: {"val":"EVENT_EGG_COUNT"}
+
+### EVENT_ENTITY_NAME
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Новое имя сущности. Тип результата пока не подтверждён.
+example: {"val":"EVENT_ENTITY_NAME"}
+
+### EVENT_EXHAUSTION
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Количество истощения. Тип результата пока не подтверждён.
+example: {"val":"EVENT_EXHAUSTION"}
+
+### EVENT_FRAME_ACTION
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Действие с рамкой. Тип результата пока не подтверждён.
+example: {"val":"EVENT_FRAME_ACTION"}
+
+### EVENT_HAND
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Рука события. Тип результата пока не подтверждён.
+example: {"val":"EVENT_HAND"}
+
+### EVENT_INPUT
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Нажатые кнопки управления. Тип результата пока не подтверждён.
+example: {"val":"EVENT_INPUT"}
+
+### EVENT_ITEM_COOLDOWN
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Длительность перезарядки предмета. Тип результата пока не подтверждён.
+example: {"val":"EVENT_ITEM_COOLDOWN"}
+
+### EVENT_ITEM_USE_TICKS
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Время использования предмета. Тип результата пока не подтверждён.
+example: {"val":"EVENT_ITEM_USE_TICKS"}
+
+### EVENT_LOOT_TABLE
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Таблица добычи. Тип результата пока не подтверждён.
+example: {"val":"EVENT_LOOT_TABLE"}
+
+### EVENT_LOVE_DURATION
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Время готовности к размножению. Тип результата пока не подтверждён.
+example: {"val":"EVENT_LOVE_DURATION"}
+
+### EVENT_NEW_MOISTURE
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Новая влажность грядки. Тип результата пока не подтверждён.
+example: {"val":"EVENT_NEW_MOISTURE"}
+
+### EVENT_NEW_PAGE
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Следующая страница книги. Тип результата пока не подтверждён.
+example: {"val":"EVENT_NEW_PAGE"}
+
+### EVENT_NEW_VAULT_STATE
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Новое состояние хранилища. Тип результата пока не подтверждён.
+example: {"val":"EVENT_NEW_VAULT_STATE"}
+
+### EVENT_OLD_MOISTURE
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Прежняя влажность грядки. Тип результата пока не подтверждён.
+example: {"val":"EVENT_OLD_MOISTURE"}
+
+### EVENT_OLD_PAGE
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Прежняя страница книги. Тип результата пока не подтверждён.
+example: {"val":"EVENT_OLD_PAGE"}
+
+### EVENT_OLD_SIGNAL_STRENGTH
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Прежняя сила сигнала. Тип результата пока не подтверждён.
+example: {"val":"EVENT_OLD_SIGNAL_STRENGTH"}
+
+### EVENT_OLD_VAULT_STATE
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Прежнее состояние хранилища. Тип результата пока не подтверждён.
+example: {"val":"EVENT_OLD_VAULT_STATE"}
+
+### EVENT_PAGE_DIRECTION
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Направление перелистывания книги. Тип результата пока не подтверждён.
+example: {"val":"EVENT_PAGE_DIRECTION"}
+
+### EVENT_POTION_EFFECT_ACTION
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Вид изменения эффекта зелья. Тип результата пока не подтверждён.
+example: {"val":"EVENT_POTION_EFFECT_ACTION"}
+
+### EVENT_POTION_EFFECT_CAUSE
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Причина изменения эффекта зелья. Тип результата пока не подтверждён.
+example: {"val":"EVENT_POTION_EFFECT_CAUSE"}
+
+### EVENT_REPAIR_COST
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Стоимость обработки на наковальне. Тип результата пока не подтверждён.
+example: {"val":"EVENT_REPAIR_COST"}
+
+### EVENT_SCULK_CHARGE
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Заряд распространения скалка. Тип результата пока не подтверждён.
+example: {"val":"EVENT_SCULK_CHARGE"}
+
+### EVENT_SHIELD_COOLDOWN
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Перезарядка щита. Тип результата пока не подтверждён.
+example: {"val":"EVENT_SHIELD_COOLDOWN"}
+
+### EVENT_SIGNAL_STRENGTH
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Новая сила сигнала. Тип результата пока не подтверждён.
+example: {"val":"EVENT_SIGNAL_STRENGTH"}
+
+### EVENT_SIGN_OPEN_CAUSE
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Причина открытия редактора таблички. Тип результата пока не подтверждён.
+example: {"val":"EVENT_SIGN_OPEN_CAUSE"}
+
+### EVENT_SIGN_SIDE
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Сторона таблички. Тип результата пока не подтверждён.
+example: {"val":"EVENT_SIGN_SIDE"}
+
+### EVENT_SPLIT_COUNT
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Количество частей слизня. Тип результата пока не подтверждён.
+example: {"val":"EVENT_SPLIT_COUNT"}
+
+### EVENT_TNT_PRIME_CAUSE
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Причина активации динамита. Тип результата пока не подтверждён.
+example: {"val":"EVENT_TNT_PRIME_CAUSE"}
+
+### EVENT_VIBRATION_TYPE
+game value | category: EVENT_VALUE | returns: ANY | sel: not used
+Тип вибрации. Тип результата пока не подтверждён.
+example: {"val":"EVENT_VIBRATION_TYPE"}
+
+### CURRENT_PARTICLE_VISIBILITY
+game value | category: PLAYER_SETTINGS | returns: ANY | sel: allowed
+Видимость частиц. Тип результата пока не подтверждён.
+example: {"val":"CURRENT_PARTICLE_VISIBILITY","sel":"CURRENT"}
+
+### CURRENT_TEXT_FILTERING
+game value | category: PLAYER_SETTINGS | returns: ANY | sel: allowed
+Фильтрация текста. Тип результата пока не подтверждён.
+example: {"val":"CURRENT_TEXT_FILTERING","sel":"CURRENT"}
+
+### CURRENT_CHAT_VISIBILITY
+game value | category: PLAYER_SETTINGS | returns: ANY | sel: allowed
+Видимость чата. Тип результата пока не подтверждён.
+example: {"val":"CURRENT_CHAT_VISIBILITY","sel":"CURRENT"}
+
+### CURRENT_VIEW_DISTANCE
+game value | category: PLAYER_SETTINGS | returns: ANY | sel: allowed
+Дальность прорисовки. Тип результата пока не подтверждён.
+example: {"val":"CURRENT_VIEW_DISTANCE","sel":"CURRENT"}
+
+### CURRENT_CHAT_COLORS_ENABLED
+game value | category: PLAYER_SETTINGS | returns: ANY | sel: allowed
+Цвета в чате. Тип результата пока не подтверждён.
+example: {"val":"CURRENT_CHAT_COLORS_ENABLED","sel":"CURRENT"}
+
+### ENTITY_SET_VILLAGER_PROFESSION
+kind: action | category: ENTITY_MERCHANT | targets: entities
+Задаёт профессию жителя. Сервер подтвердил имена слотов и диапазоны переключателей. Обязательность входов и поведение в игре не проверены.
+markers:
+- profession: 0 = index 0, 1 = index 1, 2 = index 2, 3 = index 3, 4 = index 4, 5 = index 5, 6 = index 6, 7 = index 7, 8 = index 8, 9 = index 9, 10 = index 10, 11 = index 11, 12 = index 12, 13 = index 13, 14 = index 14
+example: {"action":"ENTITY_SET_VILLAGER_PROFESSION","switches":{"profession":1}}
+
+### ENTITY_SET_VILLAGER_BIOME
+kind: action | category: ENTITY_MERCHANT | targets: entities
+Меняет облик жителя по биому. Сервер подтвердил имена слотов и диапазоны переключателей. Обязательность входов и поведение в игре не проверены.
+markers:
+- biome: 0 = index 0, 1 = index 1, 2 = index 2, 3 = index 3, 4 = index 4, 5 = index 5, 6 = index 6
+example: {"action":"ENTITY_SET_VILLAGER_BIOME","switches":{"biome":1}}
+
+### ENTITY_SET_VILLAGER_EXPERIENCE
+kind: action | category: ENTITY_MERCHANT | targets: entities
+Задаёт опыт жителя. Сервер подтвердил имена слотов и диапазоны переключателей. Обязательность входов и поведение в игре не проверены.
+args:
+- experience (ANY): опыт жителя.
+example: {"action":"ENTITY_SET_VILLAGER_EXPERIENCE","args":{"experience":1}}
+
+### ENTITY_SET_MERCHANT_RECIPE
+kind: action | category: ENTITY_MERCHANT | targets: entities
+Добавляет или заменяет торговое предложение. Сервер подтвердил имена слотов и диапазоны переключателей. Обязательность входов и поведение в игре не проверены.
+args:
+- result (ANY): товар.
+- price (ANY): первый предмет оплаты.
+- extra (ANY): дополнительная оплата.
+- position (ANY): позиция.
+- uses (ANY): использований.
+- max_uses (ANY): лимит использований.
+- xp (ANY): опыт.
+- multiplier (ANY): множитель.
+- demand (ANY): спрос.
+- special (ANY): особая цена.
+markers:
+- mode: 0 = index 0, 1 = index 1
+- reward: 0 = index 0, 1 = index 1
+- discounts: 0 = index 0, 1 = index 1
+example: {"action":"ENTITY_SET_MERCHANT_RECIPE","args":{"result":{"item":"minecraft:bread"},"price":{"item":"minecraft:emerald"},"position":1},"switches":{"mode":1,"reward":1,"discounts":1}}
+
+### ENTITY_REMOVE_MERCHANT_RECIPE
+kind: action | category: ENTITY_MERCHANT | targets: entities
+Удаляет торговое предложение по позиции. Сервер подтвердил имена слотов и диапазоны переключателей. Обязательность входов и поведение в игре не проверены.
+args:
+- position (ANY): позиция.
+example: {"action":"ENTITY_REMOVE_MERCHANT_RECIPE","args":{"position":1}}
+
+### ENTITY_CLEAR_MERCHANT_RECIPES
+kind: action | category: ENTITY_MERCHANT | targets: entities
+Очищает торговые предложения. Сервер подтвердил имена слотов и диапазоны переключателей. Обязательность входов и поведение в игре не проверены.
+example: {"action":"ENTITY_CLEAR_MERCHANT_RECIPES"}

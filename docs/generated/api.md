@@ -582,6 +582,26 @@
 
 [`CURRENT_CENTER_OF_HITBOX`](../../resources/LLM.txt#L2622)
 
+### `Current.chatColorsEnabled`
+
+`Current.chatColorsEnabled → ANY`
+
+Цвета в чате. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.CURRENT_CHAT_COLORS_ENABLED(on: …)`.
+
+[`CURRENT_CHAT_COLORS_ENABLED`](../../resources/CP28.txt#L686)
+
+### `Current.chatVisibility`
+
+`Current.chatVisibility → ANY`
+
+Видимость чата. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.CURRENT_CHAT_VISIBILITY(on: …)`.
+
+[`CURRENT_CHAT_VISIBILITY`](../../resources/CP28.txt#L676)
+
 ### `Current.chestplate`
 
 `Current.chestplate → ITEM`
@@ -902,6 +922,16 @@
 
 [`OFFHAND_ITEM`](../../resources/LLM.txt#L2647)
 
+### `Current.particleVisibility`
+
+`Current.particleVisibility → ANY`
+
+Видимость частиц. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.CURRENT_PARTICLE_VISIBILITY(on: …)`.
+
+[`CURRENT_PARTICLE_VISIBILITY`](../../resources/CP28.txt#L666)
+
 ### `Current.ping`
 
 `Current.ping → NUMBER`
@@ -992,6 +1022,16 @@ UUID сущности, за которой гонится или которую 
 
 [`CURRENT_TARGET_OF_ENTITY`](../../resources/LLM.txt#L2272)
 
+### `Current.textFiltering`
+
+`Current.textFiltering → ANY`
+
+Фильтрация текста. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.CURRENT_TEXT_FILTERING(on: …)`.
+
+[`CURRENT_TEXT_FILTERING`](../../resources/CP28.txt#L671)
+
 ### `Current.uuid`
 
 `Current.uuid → TEXT`
@@ -1031,6 +1071,16 @@ UUID того, кто запустил снаряд.
 Точная форма — `Value.CURRENT_VERSION_OF_PLAYER(on: …)`.
 
 [`CURRENT_VERSION_OF_PLAYER`](../../resources/LLM.txt#L2247)
+
+### `Current.viewDistance`
+
+`Current.viewDistance → ANY`
+
+Дальность прорисовки. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.CURRENT_VIEW_DISTANCE(on: …)`.
+
+[`CURRENT_VIEW_DISTANCE`](../../resources/CP28.txt#L681)
 
 ### `Current.xp`
 
@@ -1078,7 +1128,7 @@ UUID того, кто запустил снаряд.
 
 ### `Dict.fromEntries`
 
-`Dict.fromEntries(keys?: TEXT ×9, values?: ANY ×9) → MAP`
+`Dict.fromEntries(keys?: ANY ×9, values?: ANY ×9) → MAP`
 
 Создаёт или заменяет словарь переданными парами ключей и значений. Выполняется для каждой подходящей цели.
 
@@ -1102,7 +1152,7 @@ UUID того, кто запустил снаряд.
 
 ### `Dict.get`
 
-`Dict.get(dict?: MAP, key?: TEXT) → ANY`
+`Dict.get(dict?: MAP, key?: ANY) → ANY`
 
 Читает значение по точному ключу с учётом регистра. При промахе записывает число 0. Вложенная коллекция может разделять содержимое с исходной. Выполняется для каждой подходящей цели.
 
@@ -1114,7 +1164,7 @@ UUID того, кто запустил снаряд.
 
 ### `Dict.hasKey`
 
-`Dict.hasKey(dict?: MAP, key?: TEXT)`
+`Dict.hasKey(dict?: MAP, key?: ANY)`
 
 Проверяет наличие ключа в словаре. Достаточно одной подходящей цели. При пустой выборке условие даёт `false`.
 
@@ -1128,7 +1178,7 @@ UUID того, кто запустил снаряд.
 
 `Dict.keyAt(dict?: MAP, index?: NUMBER) → ANY`
 
-Читает ключ по позиции в порядке словаря. Выполняется для каждой подходящей цели. При промахе записывает 0.
+Читает ключ по позиции в порядке словаря. Ключ может быть предметом. Выполняется для каждой подходящей цели. При промахе записывает 0.
 
 - `dict` — Вход.
 
@@ -1138,7 +1188,7 @@ UUID того, кто запустил снаряд.
 
 ### `Dict.keys`
 
-`Dict.keys(dict?: MAP) → list<text>`
+`Dict.keys(dict?: MAP) → list<unknown>`
 
 Записывает ключи словаря в список. Выполняется для каждой подходящей цели.
 
@@ -1148,7 +1198,7 @@ UUID того, кто запустил снаряд.
 
 ### `Dict.keysByValue`
 
-`Dict.keysByValue(dict?: MAP, value: ANY) → list<text>`
+`Dict.keysByValue(dict?: MAP, value: ANY) → list<unknown>`
 
 Собирает в список ключи, у которых совпало значение. Выполняется для каждой подходящей цели. При некоторых входах запись пропускается.
 
@@ -1172,9 +1222,9 @@ UUID того, кто запустил снаряд.
 
 ### `Dict.put`
 
-`Dict.put(dict?: MAP [изменяется], key: TEXT, value: ANY)`
+`Dict.put(dict?: MAP [изменяется], key: ANY, value: ANY)`
 
-Записывает значение по ключу в словаре. Выполняется для каждой подходящей цели. Изменяет содержимое переданного адреса.
+Записывает значение по ключу в словаре. Целое число 7 и текст «7» совпадают. Предмет сохраняет свой тип. Выполняется для каждой подходящей цели. Изменяет содержимое переданного адреса.
 
 - `dict` — Читаемый и изменяемый адрес.
 
@@ -1184,9 +1234,19 @@ UUID того, кто запустил снаряд.
 
 [`DICT_PUT`](../../resources/LLM.txt#L7041)
 
+### `Dict.randomEntry`
+
+`Dict.randomEntry(dict: MAP) → { key?: ANY, value?: ANY }`
+
+Читает ключ и значение одной случайной записи. У пустого словаря оба выхода сохраняют прежние значения. Выполняется для каждой подходящей цели. Выберите результаты слева от `=` по имени через `{…}` или по позиции через `[…]`.
+
+- `dict` — Вход.
+
+[`DICT_RANDOM_ENTRY`](../../resources/CP28.txt#L71)
+
 ### `Dict.remove`
 
-`Dict.remove(dict?: MAP [изменяется], key?: TEXT)`
+`Dict.remove(dict?: MAP [изменяется], key?: ANY)`
 
 Удаляет запись по ключу из словаря. Выполняется для каждой подходящей цели. Изменяет содержимое переданного адреса.
 
@@ -1195,6 +1255,40 @@ UUID того, кто запустил снаряд.
 - `key` — Вход.
 
 [`DICT_REMOVE_BY_KEY`](../../resources/LLM.txt#L7062)
+
+### `Dict.replace`
+
+`Dict.replace(dict: MAP [изменяется], key: ANY, value: ANY) → ANY`
+
+Заменяет значение существующего ключа. При присваивании возвращает прежнее значение. Если ключ отсутствует, словарь и переменная результата остаются без изменений. Выполняется для каждой подходящей цели.
+
+- `dict` — Читаемый и изменяемый адрес.
+
+- `key` — Вход.
+
+- `value` — Вход.
+
+[`DICT_REPLACE`](../../resources/CP28.txt#L61)
+
+### `Dict.reverse`
+
+`Dict.reverse(dict: MAP) → MAP`
+
+Разворачивает порядок записей, сохраняя пары. Без присваивания изменяет исходный словарь. При присваивании пишет в указанный адрес. Выполняется для каждой подходящей цели.
+
+- `dict` — Вход.
+
+[`DICT_REVERSE`](../../resources/CP28.txt#L80)
+
+### `Dict.shuffle`
+
+`Dict.shuffle(dict: MAP) → MAP`
+
+Перемешивает записи, сохраняя пары. Без присваивания изменяет исходный словарь. При присваивании пишет в указанный адрес. Выполняется для каждой подходящей цели.
+
+- `dict` — Вход.
+
+[`DICT_SHUFFLE`](../../resources/CP28.txt#L88)
 
 ### `Dict.size`
 
@@ -1241,6 +1335,20 @@ UUID того, кто запустил снаряд.
 - `dict` — Вход.
 
 [`DICT_VALUES`](../../resources/LLM.txt#L7089)
+
+### `Dict.valuesAt`
+
+`Dict.valuesAt(dict: MAP, indexes: NUMBER ×16, default?: ANY) → [ variables: ANY ×16 ]`
+
+Читает до 16 значений по позициям записей с единицы. При промахе, пропуске индекса или нехватке индексов записывает default или 0. Лишние индексы игнорируются. Выполняется для каждой подходящей цели. Вложенный список разделяет содержимое с источником. Числовой промах сохраняет старый список под тем же именем. Все промахи за один вызов получают один и тот же список, если он передан в `default`. Слева от `=` укажите до 16 позиций в `[…]`. Пропуск `_` занимает одну позицию.
+
+- `dict` — Вход.
+
+- `indexes` — Вход. До 16 значений.
+
+- `default` — Вход. Передайте по имени. По умолчанию — 0.
+
+[`DICT_GET_VALUES_BY_INDEX`](../../resources/CP28.txt#L30)
 
 <a id="group-Display"></a>
 
@@ -1694,6 +1802,14 @@ UUID того, кто запустил снаряд.
 
 ## Entity
 
+### `Entity.clearMerchantRecipes`
+
+`Entity.clearMerchantRecipes()`
+
+Очищает торговые предложения. Известны имена слотов и диапазоны переключателей. Смысл индексов и обязательность входов ещё не проверены. Выполняется для каждой подходящей цели.
+
+[`ENTITY_CLEAR_MERCHANT_RECIPES`](../../resources/CP28.txt#L739)
+
 ### `Entity.inVehicle`
 
 `Entity.inVehicle()`
@@ -1790,6 +1906,16 @@ UUID того, кто запустил снаряд.
 
 [`ENTITY_REMOVE`](../../resources/LLM.txt#L3843)
 
+### `Entity.removeMerchantRecipe`
+
+`Entity.removeMerchantRecipe(position?: ANY)`
+
+Удаляет торговое предложение по позиции. Известны имена слотов и диапазоны переключателей. Смысл индексов и обязательность входов ещё не проверены. Выполняется для каждой подходящей цели.
+
+- `position` — Вход.
+
+[`ENTITY_REMOVE_MERCHANT_RECIPE`](../../resources/CP28.txt#L732)
+
 ### `Entity.setDamage`
 
 `Entity.setDamage(damage?: NUMBER)`
@@ -1829,6 +1955,40 @@ UUID того, кто запустил снаряд.
 - `invulnerable` — `false` — Выключить. По умолчанию. `true` — Включить.
 
 [`ENTITY_SET_INVULNERABLE`](../../resources/LLM.txt#L3834)
+
+### `Entity.setMerchantRecipe`
+
+`Entity.setMerchantRecipe(result?: ANY, price?: ANY, extra?: ANY, position?: ANY, uses?: ANY, maxUses?: ANY, xp?: ANY, multiplier?: ANY, demand?: ANY, special?: ANY, mode?: MARKER, reward?: MARKER, discounts?: MARKER)`
+
+Добавляет или заменяет торговое предложение. Известны имена слотов и диапазоны переключателей. Смысл индексов и обязательность входов ещё не проверены. Выполняется для каждой подходящей цели.
+
+- `result` — Вход.
+
+- `price` — Вход.
+
+- `extra` — Вход. Передайте по имени.
+
+- `position` — Вход. Передайте по имени.
+
+- `uses` — Вход. Передайте по имени.
+
+- `maxUses` — Вход. Передайте по имени.
+
+- `xp` — Вход. Передайте по имени.
+
+- `multiplier` — Вход. Передайте по имени.
+
+- `demand` — Вход. Передайте по имени.
+
+- `special` — Вход. Передайте по имени.
+
+- `mode` — Передайте по имени. `INDEX_0` `INDEX_1`
+
+- `reward` — Передайте по имени. `INDEX_0` `INDEX_1`
+
+- `discounts` — Передайте по имени. `INDEX_0` `INDEX_1`
+
+[`ENTITY_SET_MERCHANT_RECIPE`](../../resources/CP28.txt#L712)
 
 ### `Entity.setName`
 
@@ -1872,6 +2032,36 @@ UUID того, кто запустил снаряд.
 
 [`ENTITY_SET_TARGET`](../../resources/LLM.txt#L3775)
 
+### `Entity.setVillagerBiome`
+
+`Entity.setVillagerBiome(biome?: MARKER)`
+
+Меняет облик жителя по биому. Известны имена слотов и диапазоны переключателей. Смысл индексов и обязательность входов ещё не проверены. Выполняется для каждой подходящей цели.
+
+- `biome` — `INDEX_0` `INDEX_1` `INDEX_2` `INDEX_3` `INDEX_4` `INDEX_5` `INDEX_6`
+
+[`ENTITY_SET_VILLAGER_BIOME`](../../resources/CP28.txt#L698)
+
+### `Entity.setVillagerExperience`
+
+`Entity.setVillagerExperience(experience?: ANY)`
+
+Задаёт опыт жителя. Известны имена слотов и диапазоны переключателей. Смысл индексов и обязательность входов ещё не проверены. Выполняется для каждой подходящей цели.
+
+- `experience` — Вход.
+
+[`ENTITY_SET_VILLAGER_EXPERIENCE`](../../resources/CP28.txt#L705)
+
+### `Entity.setVillagerProfession`
+
+`Entity.setVillagerProfession(profession?: MARKER)`
+
+Задаёт профессию жителя. Известны имена слотов и диапазоны переключателей. Смысл индексов и обязательность входов ещё не проверены. Выполняется для каждой подходящей цели.
+
+- `profession` — `INDEX_0` `INDEX_1` `INDEX_2` `INDEX_3` `INDEX_4` `INDEX_5` `INDEX_6` `INDEX_7` `INDEX_8` `INDEX_9` `INDEX_10` `INDEX_11` `INDEX_12` `INDEX_13` `INDEX_14`
+
+[`ENTITY_SET_VILLAGER_PROFESSION`](../../resources/CP28.txt#L691)
+
 ### `Entity.standingOnBlock`
 
 `Entity.standingOnBlock(blocks?: ITEM ×18, locations?: LOCATION ×18, ignoreVariant?: boolean)`
@@ -1908,6 +2098,16 @@ UUID того, кто запустил снаряд.
 
 [`EVENT_ACCELERATION`](../../resources/LLM.txt#L2452)
 
+### `Event.affectedBlocks`
+
+`Event.affectedBlocks → ANY`
+
+Затронутые блоки. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_AFFECTED_BLOCKS`.
+
+[`EVENT_AFFECTED_BLOCKS`](../../resources/CP28.txt#L491)
+
 ### `Event.armorStandEquipmentSlot`
 
 `Event.armorStandEquipmentSlot → TEXT`
@@ -1927,6 +2127,16 @@ UUID того, кто запустил снаряд.
 Точная форма — `Value.EVENT_ARMOR_STAND_ITEM`.
 
 [`EVENT_ARMOR_STAND_ITEM`](../../resources/LLM.txt#L2532)
+
+### `Event.bannerPattern`
+
+`Event.bannerPattern → ANY`
+
+Узор знамени. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_BANNER_PATTERN`.
+
+[`EVENT_BANNER_PATTERN`](../../resources/CP28.txt#L496)
 
 ### `Event.block`
 
@@ -1981,6 +2191,16 @@ UUID того, кто запустил снаряд.
 Точная форма — `Value.EVENT_BREWING_STAND_FUEL_POWER`.
 
 [`EVENT_BREWING_STAND_FUEL_POWER`](../../resources/LLM.txt#L2557)
+
+### `Event.brewTime`
+
+`Event.brewTime → ANY`
+
+Время варения. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_BREW_TIME`.
+
+[`EVENT_BREW_TIME`](../../resources/CP28.txt#L501)
 
 ### `Event.cancel`
 
@@ -2104,6 +2324,36 @@ UUID того, кто запустил снаряд.
 
 [`EVENT_COMBUST_DURATION`](../../resources/LLM.txt#L2492)
 
+### `Event.compostLevelIncrease`
+
+`Event.compostLevelIncrease → ANY`
+
+Увеличение уровня компостера. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_COMPOST_LEVEL_INCREASE`.
+
+[`EVENT_COMPOST_LEVEL_INCREASE`](../../resources/CP28.txt#L506)
+
+### `Event.cookTime`
+
+`Event.cookTime → ANY`
+
+Время приготовления. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_COOK_TIME`.
+
+[`EVENT_COOK_TIME`](../../resources/CP28.txt#L511)
+
+### `Event.cooldownGroup`
+
+`Event.cooldownGroup → ANY`
+
+Группа перезарядки. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_COOLDOWN_GROUP`.
+
+[`EVENT_COOLDOWN_GROUP`](../../resources/CP28.txt#L516)
+
 ### `Event.creativeCoinTransactionAmount`
 
 `Event.creativeCoinTransactionAmount → NUMBER`
@@ -2164,6 +2414,86 @@ UUID того, кто запустил снаряд.
 
 [`EVENT_DAMAGE_REASON`](../../resources/LLM.txt#L2377)
 
+### `Event.eggCount`
+
+`Event.eggCount → ANY`
+
+Количество откладываемых яиц. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_EGG_COUNT`.
+
+[`EVENT_EGG_COUNT`](../../resources/CP28.txt#L521)
+
+### `Event.enchantBonus`
+
+`Event.enchantBonus → ANY`
+
+Бонус книжных полок. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_ENCHANT_BONUS`.
+
+[`EVENT_ENCHANT_BONUS`](../../resources/CP28.txt#L431)
+
+### `Event.enchantButton`
+
+`Event.enchantButton → ANY`
+
+Выбранный вариант зачарования. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_ENCHANT_BUTTON`.
+
+[`EVENT_ENCHANT_BUTTON`](../../resources/CP28.txt#L486)
+
+### `Event.enchantCost`
+
+`Event.enchantCost → ANY`
+
+Требование к уровню опыта зачарования. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_ENCHANT_COST`.
+
+[`EVENT_ENCHANT_COST`](../../resources/CP28.txt#L471)
+
+### `Event.enchantHint`
+
+`Event.enchantHint → ANY`
+
+Подсказка зачарования. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_ENCHANT_HINT`.
+
+[`EVENT_ENCHANT_HINT`](../../resources/CP28.txt#L456)
+
+### `Event.enchantHintLevel`
+
+`Event.enchantHintLevel → ANY`
+
+Уровень зачарования в подсказке. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_ENCHANT_HINT_LEVEL`.
+
+[`EVENT_ENCHANT_HINT_LEVEL`](../../resources/CP28.txt#L466)
+
+### `Event.enchantments`
+
+`Event.enchantments → ANY`
+
+Добавляемые зачарования. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_ENCHANTMENTS`.
+
+[`EVENT_ENCHANTMENTS`](../../resources/CP28.txt#L426)
+
+### `Event.enchantOffers`
+
+`Event.enchantOffers → ANY`
+
+Предложения зачарования. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_ENCHANT_OFFERS`.
+
+[`EVENT_ENCHANT_OFFERS`](../../resources/CP28.txt#L436)
+
 ### `Event.endermanEscapeReason`
 
 `Event.endermanEscapeReason → TEXT`
@@ -2173,6 +2503,16 @@ UUID того, кто запустил снаряд.
 Точная форма — `Value.EVENT_ENDERMAN_ESCAPE_REASON`.
 
 [`EVENT_ENDERMAN_ESCAPE_REASON`](../../resources/LLM.txt#L2497)
+
+### `Event.entityName`
+
+`Event.entityName → ANY`
+
+Новое имя сущности. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_ENTITY_NAME`.
+
+[`EVENT_ENTITY_NAME`](../../resources/CP28.txt#L526)
 
 ### `Event.entitySpawnReason`
 
@@ -2193,6 +2533,16 @@ UUID того, кто запустил снаряд.
 Точная форма — `Value.EVENT_ENTITY_TARGET_REASON`.
 
 [`EVENT_ENTITY_TARGET_REASON`](../../resources/LLM.txt#L2502)
+
+### `Event.exhaustion`
+
+`Event.exhaustion → ANY`
+
+Количество истощения. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_EXHAUSTION`.
+
+[`EVENT_EXHAUSTION`](../../resources/CP28.txt#L531)
 
 ### `Event.expAmount`
 
@@ -2244,6 +2594,16 @@ UUID одного родителя в событии размножения.
 
 [`EVENT_FISHING_STATE`](../../resources/LLM.txt#L2367)
 
+### `Event.frameAction`
+
+`Event.frameAction → ANY`
+
+Действие с рамкой. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_FRAME_ACTION`.
+
+[`EVENT_FRAME_ACTION`](../../resources/CP28.txt#L536)
+
 ### `Event.furnaceBurnTime`
 
 `Event.furnaceBurnTime → NUMBER`
@@ -2274,6 +2634,16 @@ UUID одного родителя в событии размножения.
 
 [`EVENT_FURNACE_SOURCE_ITEM`](../../resources/LLM.txt#L2542)
 
+### `Event.hand`
+
+`Event.hand → ANY`
+
+Рука события. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_HAND`.
+
+[`EVENT_HAND`](../../resources/CP28.txt#L541)
+
 ### `Event.hangingBreakReason`
 
 `Event.hangingBreakReason → TEXT`
@@ -2293,6 +2663,16 @@ UUID одного родителя в событии размножения.
 Точная форма — `Value.EVENT_IGNITE_REASON`.
 
 [`EVENT_IGNITE_REASON`](../../resources/LLM.txt#L2507)
+
+### `Event.input`
+
+`Event.input → ANY`
+
+Нажатые кнопки управления. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_INPUT`.
+
+[`EVENT_INPUT`](../../resources/CP28.txt#L546)
 
 ### `Event.interactAction`
 
@@ -2364,6 +2744,16 @@ UUID одного родителя в событии размножения.
 
 [`EVENT_ITEM`](../../resources/LLM.txt#L2387)
 
+### `Event.itemCooldown`
+
+`Event.itemCooldown → ANY`
+
+Длительность перезарядки предмета. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_ITEM_COOLDOWN`.
+
+[`EVENT_ITEM_COOLDOWN`](../../resources/CP28.txt#L551)
+
 ### `Event.itemDamage`
 
 `Event.itemDamage → NUMBER`
@@ -2400,6 +2790,36 @@ UUID одного родителя в событии размножения.
 
 [`IF_PLAYER_ITEM_EQUALS`](../../resources/LLM.txt#L7732)
 
+### `Event.itemUseTicks`
+
+`Event.itemUseTicks → ANY`
+
+Время использования предмета. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_ITEM_USE_TICKS`.
+
+[`EVENT_ITEM_USE_TICKS`](../../resources/CP28.txt#L556)
+
+### `Event.lootTable`
+
+`Event.lootTable → ANY`
+
+Таблица добычи. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_LOOT_TABLE`.
+
+[`EVENT_LOOT_TABLE`](../../resources/CP28.txt#L561)
+
+### `Event.loveDuration`
+
+`Event.loveDuration → ANY`
+
+Время готовности к размножению. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_LOVE_DURATION`.
+
+[`EVENT_LOVE_DURATION`](../../resources/CP28.txt#L566)
+
 ### `Event.motherUuid`
 
 `Event.motherUuid → TEXT`
@@ -2409,6 +2829,26 @@ UUID второго родителя в событии размножения.
 Точная форма — `Value.EVENT_MOTHER_UUID`.
 
 [`EVENT_MOTHER_UUID`](../../resources/LLM.txt#L2482)
+
+### `Event.newAnger`
+
+`Event.newAnger → ANY`
+
+Новый уровень злости вардена. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_NEW_ANGER`.
+
+[`EVENT_NEW_ANGER`](../../resources/CP28.txt#L476)
+
+### `Event.newEquipment`
+
+`Event.newEquipment → ANY`
+
+Новое снаряжение. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_NEW_EQUIPMENT`.
+
+[`EVENT_NEW_EQUIPMENT`](../../resources/CP28.txt#L451)
 
 ### `Event.newExperienceLevel`
 
@@ -2430,6 +2870,36 @@ UUID второго родителя в событии размножения.
 
 [`EVENT_NEW_LOCATION`](../../resources/LLM.txt#L2347)
 
+### `Event.newMoisture`
+
+`Event.newMoisture → ANY`
+
+Новая влажность грядки. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_NEW_MOISTURE`.
+
+[`EVENT_NEW_MOISTURE`](../../resources/CP28.txt#L571)
+
+### `Event.newPage`
+
+`Event.newPage → ANY`
+
+Следующая страница книги. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_NEW_PAGE`.
+
+[`EVENT_NEW_PAGE`](../../resources/CP28.txt#L576)
+
+### `Event.newProfession`
+
+`Event.newProfession → ANY`
+
+Новая профессия жителя. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_NEW_PROFESSION`.
+
+[`EVENT_NEW_PROFESSION`](../../resources/CP28.txt#L446)
+
 ### `Event.newSlot`
 
 `Event.newSlot → NUMBER`
@@ -2439,6 +2909,36 @@ UUID второго родителя в событии размножения.
 Точная форма — `Value.EVENT_NEW_SLOT`.
 
 [`EVENT_NEW_SLOT`](../../resources/LLM.txt#L2322)
+
+### `Event.newVaultState`
+
+`Event.newVaultState → ANY`
+
+Новое состояние хранилища. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_NEW_VAULT_STATE`.
+
+[`EVENT_NEW_VAULT_STATE`](../../resources/CP28.txt#L581)
+
+### `Event.oldAnger`
+
+`Event.oldAnger → ANY`
+
+Прежний уровень злости вардена. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_OLD_ANGER`.
+
+[`EVENT_OLD_ANGER`](../../resources/CP28.txt#L461)
+
+### `Event.oldEquipment`
+
+`Event.oldEquipment → ANY`
+
+Прежнее снаряжение. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_OLD_EQUIPMENT`.
+
+[`EVENT_OLD_EQUIPMENT`](../../resources/CP28.txt#L441)
 
 ### `Event.oldExperienceLevel`
 
@@ -2460,6 +2960,36 @@ UUID второго родителя в событии размножения.
 
 [`EVENT_OLD_LOCATION`](../../resources/LLM.txt#L2342)
 
+### `Event.oldMoisture`
+
+`Event.oldMoisture → ANY`
+
+Прежняя влажность грядки. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_OLD_MOISTURE`.
+
+[`EVENT_OLD_MOISTURE`](../../resources/CP28.txt#L586)
+
+### `Event.oldPage`
+
+`Event.oldPage → ANY`
+
+Прежняя страница книги. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_OLD_PAGE`.
+
+[`EVENT_OLD_PAGE`](../../resources/CP28.txt#L591)
+
+### `Event.oldSignalStrength`
+
+`Event.oldSignalStrength → ANY`
+
+Прежняя сила сигнала. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_OLD_SIGNAL_STRENGTH`.
+
+[`EVENT_OLD_SIGNAL_STRENGTH`](../../resources/CP28.txt#L596)
+
 ### `Event.oldSlot`
 
 `Event.oldSlot → NUMBER`
@@ -2470,6 +3000,26 @@ UUID второго родителя в событии размножения.
 
 [`EVENT_OLD_SLOT`](../../resources/LLM.txt#L2327)
 
+### `Event.oldVaultState`
+
+`Event.oldVaultState → ANY`
+
+Прежнее состояние хранилища. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_OLD_VAULT_STATE`.
+
+[`EVENT_OLD_VAULT_STATE`](../../resources/CP28.txt#L601)
+
+### `Event.pageDirection`
+
+`Event.pageDirection → ANY`
+
+Направление перелистывания книги. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_PAGE_DIRECTION`.
+
+[`EVENT_PAGE_DIRECTION`](../../resources/CP28.txt#L606)
+
 ### `Event.pointsPurchaseAmount`
 
 `Event.pointsPurchaseAmount → NUMBER`
@@ -2479,6 +3029,26 @@ UUID второго родителя в событии размножения.
 Точная форма — `Value.EVENT_POINTS_PURCHASE_AMOUNT`.
 
 [`EVENT_POINTS_PURCHASE_AMOUNT`](../../resources/LLM.txt#L2582)
+
+### `Event.potionEffectAction`
+
+`Event.potionEffectAction → ANY`
+
+Вид изменения эффекта зелья. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_POTION_EFFECT_ACTION`.
+
+[`EVENT_POTION_EFFECT_ACTION`](../../resources/CP28.txt#L611)
+
+### `Event.potionEffectCause`
+
+`Event.potionEffectCause → ANY`
+
+Причина изменения эффекта зелья. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_POTION_EFFECT_CAUSE`.
+
+[`EVENT_POTION_EFFECT_CAUSE`](../../resources/CP28.txt#L616)
 
 ### `Event.regainHealthAmount`
 
@@ -2500,6 +3070,16 @@ UUID второго родителя в событии размножения.
 
 [`EVENT_REGAIN_HEALTH_REASON`](../../resources/LLM.txt#L2432)
 
+### `Event.repairCost`
+
+`Event.repairCost → ANY`
+
+Стоимость обработки на наковальне. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_REPAIR_COST`.
+
+[`EVENT_REPAIR_COST`](../../resources/CP28.txt#L621)
+
 ### `Event.resourcePackStatus`
 
 `Event.resourcePackStatus → TEXT`
@@ -2517,6 +3097,16 @@ UUID второго родителя в событии размножения.
 Снимает отмену с текущего отменяемого события. Выполняется один раз, в том числе при пустой выборке. Действует в подходящем событии до ожидания.
 
 [`GAME_RETURN_EVENT`](../../resources/LLM.txt#L4815)
+
+### `Event.sculkCharge`
+
+`Event.sculkCharge → ANY`
+
+Заряд распространения скалка. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_SCULK_CHARGE`.
+
+[`EVENT_SCULK_CHARGE`](../../resources/CP28.txt#L626)
 
 ### `Event.setDamage`
 
@@ -2538,6 +3128,46 @@ UUID второго родителя в событии размножения.
 
 [`GAME_SET_ITEMSTACK_OF_EVENT`](../../resources/LLM.txt#L4822)
 
+### `Event.shieldCooldown`
+
+`Event.shieldCooldown → ANY`
+
+Перезарядка щита. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_SHIELD_COOLDOWN`.
+
+[`EVENT_SHIELD_COOLDOWN`](../../resources/CP28.txt#L631)
+
+### `Event.signalStrength`
+
+`Event.signalStrength → ANY`
+
+Новая сила сигнала. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_SIGNAL_STRENGTH`.
+
+[`EVENT_SIGNAL_STRENGTH`](../../resources/CP28.txt#L636)
+
+### `Event.signOpenCause`
+
+`Event.signOpenCause → ANY`
+
+Причина открытия редактора таблички. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_SIGN_OPEN_CAUSE`.
+
+[`EVENT_SIGN_OPEN_CAUSE`](../../resources/CP28.txt#L641)
+
+### `Event.signSide`
+
+`Event.signSide → ANY`
+
+Сторона таблички. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_SIGN_SIDE`.
+
+[`EVENT_SIGN_SIDE`](../../resources/CP28.txt#L646)
+
 ### `Event.slotType`
 
 `Event.slotType → TEXT`
@@ -2547,6 +3177,36 @@ UUID второго родителя в событии размножения.
 Точная форма — `Value.EVENT_SLOT_TYPE`.
 
 [`EVENT_SLOT_TYPE`](../../resources/LLM.txt#L2422)
+
+### `Event.spell`
+
+`Event.spell → ANY`
+
+Заклинание сущности. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_SPELL`.
+
+[`EVENT_SPELL`](../../resources/CP28.txt#L481)
+
+### `Event.splitCount`
+
+`Event.splitCount → ANY`
+
+Количество частей слизня. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_SPLIT_COUNT`.
+
+[`EVENT_SPLIT_COUNT`](../../resources/CP28.txt#L651)
+
+### `Event.tntPrimeCause`
+
+`Event.tntPrimeCause → ANY`
+
+Причина активации динамита. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_TNT_PRIME_CAUSE`.
+
+[`EVENT_TNT_PRIME_CAUSE`](../../resources/CP28.txt#L656)
 
 ### `Event.treeType`
 
@@ -2587,6 +3247,16 @@ UUID второго родителя в событии размножения.
 Точная форма — `Value.EVENT_VELOCITY`.
 
 [`EVENT_VELOCITY`](../../resources/LLM.txt#L2412)
+
+### `Event.vibrationType`
+
+`Event.vibrationType → ANY`
+
+Тип вибрации. Тип результата и доступность в контексте пока не подтверждены.
+
+Точная форма — `Value.EVENT_VIBRATION_TYPE`.
+
+[`EVENT_VIBRATION_TYPE`](../../resources/CP28.txt#L661)
 
 <a id="group-Furnace"></a>
 
@@ -3160,6 +3830,18 @@ UUID второго родителя в событии размножения.
 
 [`LIST_APPEND`](../../resources/LLM.txt#L6886)
 
+### `List.chunk`
+
+`List.chunk(list: LIST, size: NUMBER) → LIST`
+
+Делит список на части указанного размера. Задавай размер больше нуля. Неполная последняя часть сохраняется. Выполняется для каждой подходящей цели.
+
+- `list` — Вход.
+
+- `size` — Вход.
+
+[`LIST_CHUNK`](../../resources/CP28.txt#L42)
+
 ### `List.concat`
 
 `List.concat(mainList?: LIST [изменяется], appendedList?: LIST)`
@@ -3228,6 +3910,18 @@ UUID второго родителя в событии размножения.
 
 [`IF_VARIABLE_LIST_ELEMENT_EQUALS`](../../resources/LLM.txt#L7591)
 
+### `List.flatten`
+
+`List.flatten(list: LIST, deep?: boolean) → LIST`
+
+Раскрывает один уровень вложенных списков. При deep: true раскрывает все уровни. Выполняется для каждой подходящей цели.
+
+- `list` — Вход.
+
+- `deep` — Передайте по имени. `false` — Выключить. По умолчанию. `true` — Включить.
+
+[`LIST_FLATTEN`](../../resources/CP28.txt#L51)
+
 ### `List.fromValues`
 
 `List.fromValues(values?: ANY ×27) → LIST`
@@ -3249,6 +3943,20 @@ UUID второго родителя в событии размножения.
 - `index` — Вход. Для последнего элемента непустого списка передайте его размер. Позиции начинаются с 1.
 
 [`LIST_GET_BY_INDEX`](../../resources/LLM.txt#L6841)
+
+### `List.getMany`
+
+`List.getMany(list: LIST, indexes: NUMBER ×16, default?: ANY) → [ variables: ANY ×16 ]`
+
+Читает до 16 элементов по индексам с единицы. При промахе, пропуске индекса или нехватке индексов записывает default или 0. Лишние индексы игнорируются. Выполняется для каждой подходящей цели. Вложенный список разделяет содержимое с источником. Числовой промах сохраняет старый список под тем же именем. Все промахи за один вызов получают один и тот же список, если он передан в `default`. Слева от `=` укажите до 16 позиций в `[…]`. Пропуск `_` занимает одну позицию.
+
+- `list` — Вход.
+
+- `indexes` — Вход. До 16 значений.
+
+- `default` — Вход. Передайте по имени. По умолчанию — 0.
+
+[`LIST_GET_VALUES`](../../resources/CP28.txt#L8)
 
 ### `List.indexOf`
 
@@ -3356,21 +4064,21 @@ UUID второго родителя в событии размножения.
 
 ### `List.reverse`
 
-`List.reverse(list?: LIST [изменяется])`
+`List.reverse(list?: LIST) → LIST`
 
-Разворачивает порядок элементов списка. Выполняется для каждой подходящей цели. Изменяет содержимое переданного адреса.
+Разворачивает список. Без присваивания изменяет исходный список. При присваивании записывает результат по указанному адресу. Выполняется для каждой подходящей цели.
 
-- `list` — Читаемый и изменяемый адрес.
+- `list` — Вход.
 
 [`LIST_REVERSE`](../../resources/LLM.txt#L6996)
 
 ### `List.shuffle`
 
-`List.shuffle(list?: LIST [изменяется])`
+`List.shuffle(list?: LIST) → LIST`
 
-Перемешивает элементы списка. Выполняется для каждой подходящей цели. Изменяет содержимое переданного адреса.
+Перемешивает элементы списка. Без присваивания изменяет исходный список. При присваивании записывает результат по указанному адресу. Выполняется для каждой подходящей цели.
 
-- `list` — Читаемый и изменяемый адрес.
+- `list` — Вход.
 
 [`LIST_SHUFFLE`](../../resources/LLM.txt#L7005)
 
@@ -3395,6 +4103,16 @@ UUID второго родителя в событии размножения.
 - `order` — Передайте по имени. `SortOrder.ASCENDING` — По возрастанию. По умолчанию. `SortOrder.DESCENDING` — По убыванию.
 
 [`LIST_SORT`](../../resources/LLM.txt#L6926)
+
+### `List.unpack`
+
+`List.unpack(list: LIST) → [ variables: ANY ×27 ]`
+
+Записывает до 27 элементов по порядку. Пропуск _ сохраняет позицию. Для недостающих элементов записывает 0. Выполняется для каждой подходящей цели. При промахе записывает 0. Вложенный список разделяет содержимое с источником. Числовой промах сохраняет старый список под тем же именем. Слева от `=` укажите до 27 позиций в `[…]`. Пропуск `_` занимает одну позицию.
+
+- `list` — Вход.
+
+[`LIST_UNPACK`](../../resources/CP28.txt#L20)
 
 <a id="group-Location"></a>
 
@@ -7228,7 +7946,7 @@ UUID второго родителя в событии размножения.
 
 ### `dict.clear`
 
-`dict.clear(keys?: TEXT ×9, values?: ANY ×9)`
+`dict.clear(keys?: ANY ×9, values?: ANY ×9)`
 
 Очищает коллекцию по текущему адресу или заменяет её указанным содержимым. Выполняется для каждой подходящей цели. Изменяет содержимое переданного адреса.
 
@@ -7298,7 +8016,7 @@ UUID второго родителя в событии размножения.
 
 ### `dict.get`
 
-`dict.get(key?: TEXT) → ANY`
+`dict.get(key?: ANY) → ANY`
 
 Читает значение по точному ключу с учётом регистра. При промахе записывает число 0. Вложенная коллекция может разделять содержимое с исходной. Выполняется для каждой подходящей цели.
 
@@ -7308,7 +8026,7 @@ UUID второго родителя в событии размножения.
 
 ### `dict.hasKey`
 
-`dict.hasKey(key?: TEXT)`
+`dict.hasKey(key?: ANY)`
 
 Проверяет наличие ключа в словаре. Достаточно одной подходящей цели. При пустой выборке условие даёт `false`.
 
@@ -7330,7 +8048,7 @@ UUID второго родителя в событии размножения.
 
 `dict.keyAt(index?: NUMBER) → ANY`
 
-Читает ключ по позиции в порядке словаря. Выполняется для каждой подходящей цели. При промахе записывает 0.
+Читает ключ по позиции в порядке словаря. Ключ может быть предметом. Выполняется для каждой подходящей цели. При промахе записывает 0.
 
 - `index` — Вход. Позиции начинаются с 1.
 
@@ -7338,7 +8056,7 @@ UUID второго родителя в событии размножения.
 
 ### `dict.keys`
 
-`dict.keys() → list<text>`
+`dict.keys() → list<unknown>`
 
 Записывает ключи словаря в список. Выполняется для каждой подходящей цели.
 
@@ -7346,7 +8064,7 @@ UUID второго родителя в событии размножения.
 
 ### `dict.keysByValue`
 
-`dict.keysByValue(value: ANY) → list<text>`
+`dict.keysByValue(value: ANY) → list<unknown>`
 
 Собирает в список ключи, у которых совпало значение. Выполняется для каждой подходящей цели. При некоторых входах запись пропускается.
 
@@ -7376,9 +8094,9 @@ UUID второго родителя в событии размножения.
 
 ### `dict.put`
 
-`dict.put(key: TEXT, value: ANY)`
+`dict.put(key: ANY, value: ANY)`
 
-Записывает значение по ключу в словаре. Выполняется для каждой подходящей цели. Изменяет содержимое переданного адреса.
+Записывает значение по ключу в словаре. Целое число 7 и текст «7» совпадают. Предмет сохраняет свой тип. Выполняется для каждой подходящей цели. Изменяет содержимое переданного адреса.
 
 - `key` — Вход.
 
@@ -7386,15 +8104,51 @@ UUID второго родителя в событии размножения.
 
 [`DICT_PUT`](../../resources/LLM.txt#L7041)
 
+### `dict.randomEntry`
+
+`dict.randomEntry() → { key?: ANY, value?: ANY }`
+
+Читает ключ и значение одной случайной записи. У пустого словаря оба выхода сохраняют прежние значения. Выполняется для каждой подходящей цели. Выберите результаты слева от `=` по имени через `{…}` или по позиции через `[…]`.
+
+[`DICT_RANDOM_ENTRY`](../../resources/CP28.txt#L71)
+
 ### `dict.remove`
 
-`dict.remove(key?: TEXT)`
+`dict.remove(key?: ANY)`
 
 Удаляет запись по ключу из словаря. Выполняется для каждой подходящей цели. Изменяет содержимое переданного адреса.
 
 - `key` — Вход.
 
 [`DICT_REMOVE_BY_KEY`](../../resources/LLM.txt#L7062)
+
+### `dict.replace`
+
+`dict.replace(key: ANY, value: ANY) → ANY`
+
+Заменяет значение существующего ключа. При присваивании возвращает прежнее значение. Если ключ отсутствует, словарь и переменная результата остаются без изменений. Выполняется для каждой подходящей цели.
+
+- `key` — Вход.
+
+- `value` — Вход.
+
+[`DICT_REPLACE`](../../resources/CP28.txt#L61)
+
+### `dict.reverse`
+
+`dict.reverse() → MAP`
+
+Разворачивает порядок записей, сохраняя пары. Без присваивания изменяет исходный словарь. При присваивании пишет в указанный адрес. Выполняется для каждой подходящей цели.
+
+[`DICT_REVERSE`](../../resources/CP28.txt#L80)
+
+### `dict.shuffle`
+
+`dict.shuffle() → MAP`
+
+Перемешивает записи, сохраняя пары. Без присваивания изменяет исходный словарь. При присваивании пишет в указанный адрес. Выполняется для каждой подходящей цели.
+
+[`DICT_SHUFFLE`](../../resources/CP28.txt#L88)
 
 ### `dict.size`
 
@@ -7445,6 +8199,18 @@ UUID второго родителя в событии размножения.
 Записывает значения словаря в список. Выполняется для каждой подходящей цели.
 
 [`DICT_VALUES`](../../resources/LLM.txt#L7089)
+
+### `dict.valuesAt`
+
+`dict.valuesAt(indexes: NUMBER ×16, default?: ANY) → [ variables: ANY ×16 ]`
+
+Читает до 16 значений по позициям записей с единицы. При промахе, пропуске индекса или нехватке индексов записывает default или 0. Лишние индексы игнорируются. Выполняется для каждой подходящей цели. Вложенный список разделяет содержимое с источником. Числовой промах сохраняет старый список под тем же именем. Все промахи за один вызов получают один и тот же список, если он передан в `default`. Слева от `=` укажите до 16 позиций в `[…]`. Пропуск `_` занимает одну позицию.
+
+- `indexes` — Вход. До 16 значений.
+
+- `default` — Вход. Передайте по имени. По умолчанию — 0.
+
+[`DICT_GET_VALUES_BY_INDEX`](../../resources/CP28.txt#L30)
 
 <a id="group-entityType"></a>
 
@@ -7880,6 +8646,16 @@ UUID второго родителя в событии размножения.
 
 [`LIST_APPEND`](../../resources/LLM.txt#L6886)
 
+### `list.chunk`
+
+`list.chunk(size: NUMBER) → LIST`
+
+Делит список на части указанного размера. Задавай размер больше нуля. Неполная последняя часть сохраняется. Выполняется для каждой подходящей цели.
+
+- `size` — Вход.
+
+[`LIST_CHUNK`](../../resources/CP28.txt#L42)
+
 ### `list.clear`
 
 `list.clear(values?: ANY ×27)`
@@ -7964,6 +8740,16 @@ UUID второго родителя в событии размножения.
 
 [`IF_VARIABLE_EXIST`](../../resources/LLM.txt#L7389)
 
+### `list.flatten`
+
+`list.flatten(deep?: boolean) → LIST`
+
+Раскрывает один уровень вложенных списков. При deep: true раскрывает все уровни. Выполняется для каждой подходящей цели.
+
+- `deep` — Передайте по имени. `false` — Выключить. По умолчанию. `true` — Включить.
+
+[`LIST_FLATTEN`](../../resources/CP28.txt#L51)
+
 ### `list.get`
 
 `list.get(index?: NUMBER) → ANY`
@@ -7973,6 +8759,18 @@ UUID второго родителя в событии размножения.
 - `index` — Вход. Для последнего элемента непустого списка передайте его размер. Позиции начинаются с 1.
 
 [`LIST_GET_BY_INDEX`](../../resources/LLM.txt#L6841)
+
+### `list.getMany`
+
+`list.getMany(indexes: NUMBER ×16, default?: ANY) → [ variables: ANY ×16 ]`
+
+Читает до 16 элементов по индексам с единицы. При промахе, пропуске индекса или нехватке индексов записывает default или 0. Лишние индексы игнорируются. Выполняется для каждой подходящей цели. Вложенный список разделяет содержимое с источником. Числовой промах сохраняет старый список под тем же именем. Все промахи за один вызов получают один и тот же список, если он передан в `default`. Слева от `=` укажите до 16 позиций в `[…]`. Пропуск `_` занимает одну позицию.
+
+- `indexes` — Вход. До 16 значений.
+
+- `default` — Вход. Передайте по имени. По умолчанию — 0.
+
+[`LIST_GET_VALUES`](../../resources/CP28.txt#L8)
 
 ### `list.indexOf`
 
@@ -8070,17 +8868,17 @@ UUID второго родителя в событии размножения.
 
 ### `list.reverse`
 
-`list.reverse()`
+`list.reverse() → LIST`
 
-Разворачивает порядок элементов списка. Выполняется для каждой подходящей цели. Изменяет содержимое переданного адреса.
+Разворачивает список. Без присваивания изменяет исходный список. При присваивании записывает результат по указанному адресу. Выполняется для каждой подходящей цели.
 
 [`LIST_REVERSE`](../../resources/LLM.txt#L6996)
 
 ### `list.shuffle`
 
-`list.shuffle()`
+`list.shuffle() → LIST`
 
-Перемешивает элементы списка. Выполняется для каждой подходящей цели. Изменяет содержимое переданного адреса.
+Перемешивает элементы списка. Без присваивания изменяет исходный список. При присваивании записывает результат по указанному адресу. Выполняется для каждой подходящей цели.
 
 [`LIST_SHUFFLE`](../../resources/LLM.txt#L7005)
 
@@ -8125,6 +8923,14 @@ UUID второго родителя в событии размножения.
 - `mode` — Передайте по имени. `ListRange.KEEP` — По умолчанию. `ListRange.REMOVE`
 
 [`LIST_SUBLIST`](../../resources/LLM.txt#L7014)
+
+### `list.unpack`
+
+`list.unpack() → [ variables: ANY ×27 ]`
+
+Записывает до 27 элементов по порядку. Пропуск _ сохраняет позицию. Для недостающих элементов записывает 0. Выполняется для каждой подходящей цели. При промахе записывает 0. Вложенный список разделяет содержимое с источником. Числовой промах сохраняет старый список под тем же именем. Слева от `=` укажите до 27 позиций в `[…]`. Пропуск `_` занимает одну позицию.
+
+[`LIST_UNPACK`](../../resources/CP28.txt#L20)
 
 <a id="group-location"></a>
 
@@ -8762,6 +9568,22 @@ UUID второго родителя в событии размножения.
 
 [`ENTITY_CHANGE_BLOCK`](../../resources/LLM.txt#L1958)
 
+### `on ENTITY_CREEPER_EXTINGUISH`
+
+`on ENTITY_CREEPER_EXTINGUISH`
+
+Подрыв крипера останавливается. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_CREEPER_EXTINGUISH`](../../resources/CP28.txt#L221)
+
+### `on ENTITY_CREEPER_IGNITE`
+
+`on ENTITY_CREEPER_IGNITE`
+
+Крипера поджигают. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_CREEPER_IGNITE`](../../resources/CP28.txt#L226)
+
 ### `on ENTITY_CREEPER_POWER_EVENT`
 
 `on ENTITY_CREEPER_POWER_EVENT`
@@ -8818,6 +9640,22 @@ UUID второго родителя в событии размножения.
 
 [`ENTITY_ENDER_MAN_ESCAPE`](../../resources/LLM.txt#L2069)
 
+### `on ENTITY_ENDERMAN_ATTACK_PLAYER`
+
+`on ENTITY_ENDERMAN_ATTACK_PLAYER`
+
+Эндермен реагирует на взгляд игрока. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_ENDERMAN_ATTACK_PLAYER`](../../resources/CP28.txt#L231)
+
+### `on ENTITY_ENTER_LOVE_MODE`
+
+`on ENTITY_ENTER_LOVE_MODE`
+
+Животное становится готово к размножению. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_ENTER_LOVE_MODE`](../../resources/CP28.txt#L236)
+
 ### `on ENTITY_ENTER_VEHICLE`
 
 `on ENTITY_ENTER_VEHICLE`
@@ -8857,6 +9695,14 @@ UUID второго родителя в событии размножения.
 Начинается подготовка взрыва. Начальная цель — цель мира по умолчанию, а не взрывающаяся сущность. Событие можно отменить до ожидания.
 
 [`ENTITY_EXPLOSION_PRIME`](../../resources/LLM.txt#L2092)
+
+### `on ENTITY_FERTILIZE_EGG`
+
+`on ENTITY_FERTILIZE_EGG`
+
+Животное оплодотворяется. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_FERTILIZE_EGG`](../../resources/CP28.txt#L241)
 
 ### `on ENTITY_FIREWORK_EXPLODE`
 
@@ -8922,6 +9768,14 @@ UUID второго родителя в событии размножения.
 
 [`ENTITY_KNOCKBACK_BY_ENTITY`](../../resources/LLM.txt#L1793)
 
+### `on ENTITY_LOAD_CROSSBOW`
+
+`on ENTITY_LOAD_CROSSBOW`
+
+Сущность заряжает арбалет. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_LOAD_CROSSBOW`](../../resources/CP28.txt#L246)
+
 ### `on ENTITY_PATH_FIND`
 
 `on ENTITY_PATH_FIND`
@@ -8937,6 +9791,22 @@ UUID второго родителя в событии размножения.
 Сущность подбирает предмет. Начальная цель — подбирающий моб, кроме игрока. Данные — `Event.item`. Событие можно отменить до ожидания.
 
 [`ENTITY_PICKUP_ITEM`](../../resources/LLM.txt#L2002)
+
+### `on ENTITY_POSE_CHANGE`
+
+`on ENTITY_POSE_CHANGE`
+
+Сущность меняет позу. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_POSE_CHANGE`](../../resources/CP28.txt#L251)
+
+### `on ENTITY_POTION_EFFECT`
+
+`on ENTITY_POTION_EFFECT`
+
+У сущности изменяется эффект зелья. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_POTION_EFFECT`](../../resources/CP28.txt#L256)
 
 ### `on ENTITY_PROJECTILE_HIT_BLOCK`
 
@@ -9010,6 +9880,22 @@ UUID второго родителя в событии размножения.
 
 [`ENTITY_SHOOT_BOW`](../../resources/LLM.txt#L1946)
 
+### `on ENTITY_SHULKER_DUPLICATE`
+
+`on ENTITY_SHULKER_DUPLICATE`
+
+Шалкер создаёт копию. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_SHULKER_DUPLICATE`](../../resources/CP28.txt#L261)
+
+### `on ENTITY_SLIME_SPLIT`
+
+`on ENTITY_SLIME_SPLIT`
+
+Слизень разделяется. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_SLIME_SPLIT`](../../resources/CP28.txt#L266)
+
 ### `on ENTITY_SPAWN`
 
 `on ENTITY_SPAWN`
@@ -9017,6 +9903,30 @@ UUID второго родителя в событии размножения.
 В мире появляется сущность. Начальная цель — появившаяся сущность. Данные — `Event.entitySpawnReason`. Событие можно отменить до ожидания.
 
 [`ENTITY_SPAWN`](../../resources/LLM.txt#L1801)
+
+### `on ENTITY_SPELL_CAST`
+
+`on ENTITY_SPELL_CAST`
+
+Сущность применяет заклинание. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_SPELL_CAST`](../../resources/CP28.txt#L271)
+
+### `on ENTITY_START_GLIDING`
+
+`on ENTITY_START_GLIDING`
+
+Сущность начинает планировать. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_START_GLIDING`](../../resources/CP28.txt#L276)
+
+### `on ENTITY_STOP_GLIDING`
+
+`on ENTITY_STOP_GLIDING`
+
+Сущность прекращает планировать. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_STOP_GLIDING`](../../resources/CP28.txt#L281)
 
 ### `on ENTITY_TAKE_DAMAGE`
 
@@ -9041,6 +9951,22 @@ UUID второго родителя в событии размножения.
 Сущность телепортируется. Начальная цель — телепортирующаяся сущность, кроме игрока. Данные — `Event.oldLocation`, `Event.newLocation`. Событие можно отменить до ожидания.
 
 [`ENTITY_TELEPORT`](../../resources/LLM.txt#L1833)
+
+### `on ENTITY_TRANSFORM`
+
+`on ENTITY_TRANSFORM`
+
+Сущность превращается. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_TRANSFORM`](../../resources/CP28.txt#L286)
+
+### `on ENTITY_TURTLE_LAY_EGG`
+
+`on ENTITY_TURTLE_LAY_EGG`
+
+Черепаха откладывает яйца. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_TURTLE_LAY_EGG`](../../resources/CP28.txt#L291)
 
 ### `on ENTITY_UNLEASH`
 
@@ -9090,6 +10016,14 @@ UUID второго родителя в событии размножения.
 
 [`ENTITY_VILLAGER_ACQUIRE_TRADE`](../../resources/LLM.txt#L2051)
 
+### `on ENTITY_VILLAGER_CAREER_CHANGE`
+
+`on ENTITY_VILLAGER_CAREER_CHANGE`
+
+Житель меняет профессию. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_VILLAGER_CAREER_CHANGE`](../../resources/CP28.txt#L296)
+
 ### `on ENTITY_VILLAGER_REPLENISH_TRADE`
 
 `on ENTITY_VILLAGER_REPLENISH_TRADE`
@@ -9097,6 +10031,22 @@ UUID второго родителя в событии размножения.
 Житель пополняет торговое предложение. Начальная цель — житель.
 
 [`ENTITY_VILLAGER_REPLENISH_TRADE`](../../resources/LLM.txt#L2056)
+
+### `on ENTITY_VILLAGER_TRADE`
+
+`on ENTITY_VILLAGER_TRADE`
+
+Игрок торгуется с жителем. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_VILLAGER_TRADE`](../../resources/CP28.txt#L96)
+
+### `on ENTITY_WARDEN_ANGER_CHANGE`
+
+`on ENTITY_WARDEN_ANGER_CHANGE`
+
+Варден меняет уровень злости. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`ENTITY_WARDEN_ANGER_CHANGE`](../../resources/CP28.txt#L301)
 
 ### `on ENTITY_WITCH_CONSUME_POTION`
 
@@ -9185,6 +10135,14 @@ UUID второго родителя в событии размножения.
 Игрок купил очки. Начальная цель — покупатель очков. Данные — `Event.pointsPurchaseAmount`.
 
 [`PLAYER_BUY_POINTS`](../../resources/LLM.txt#L1212)
+
+### `on PLAYER_CHANGE_BEACON_EFFECT`
+
+`on PLAYER_CHANGE_BEACON_EFFECT`
+
+Игрок меняет эффекты маяка. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_CHANGE_BEACON_EFFECT`](../../resources/CP28.txt#L101)
 
 ### `on PLAYER_CHANGE_SLOT`
 
@@ -9298,6 +10256,22 @@ UUID второго родителя в событии размножения.
 
 [`PLAYER_EDIT_BOOK`](../../resources/LLM.txt#L1366)
 
+### `on PLAYER_ELYTRA_BOOST`
+
+`on PLAYER_ELYTRA_BOOST`
+
+Игрок ускоряется на элитрах. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_ELYTRA_BOOST`](../../resources/CP28.txt#L106)
+
+### `on PLAYER_ENCHANT_ITEM`
+
+`on PLAYER_ENCHANT_ITEM`
+
+Игрок зачаровывает предмет. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_ENCHANT_ITEM`](../../resources/CP28.txt#L111)
+
 ### `on PLAYER_EXPERIENCE_CHANGE`
 
 `on PLAYER_EXPERIENCE_CHANGE`
@@ -9313,6 +10287,22 @@ UUID второго родителя в событии размножения.
 Изменилась стадия рыбалки игрока. Начальная цель — рыбачащий игрок. Роли — `Actor.victim`. Данные — `Event.fishingState`, `Event.fishingCaught`, `Event.item`. Событие можно отменить до ожидания.
 
 [`PLAYER_FISHING`](../../resources/LLM.txt#L1164)
+
+### `on PLAYER_FLOWER_POT_PLACE`
+
+`on PLAYER_FLOWER_POT_PLACE`
+
+Игрок кладёт растение в горшок. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_FLOWER_POT_PLACE`](../../resources/CP28.txt#L116)
+
+### `on PLAYER_FLOWER_POT_REMOVE`
+
+`on PLAYER_FLOWER_POT_REMOVE`
+
+Игрок забирает растение из горшка. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_FLOWER_POT_REMOVE`](../../resources/CP28.txt#L121)
 
 ### `on PLAYER_FOOD_LEVEL_CHANGE`
 
@@ -9338,6 +10328,14 @@ UUID второго родителя в событии размножения.
 
 [`PLAYER_GOLD_TRANSACTION`](../../resources/LLM.txt#L1198)
 
+### `on PLAYER_HARVEST_BLOCK`
+
+`on PLAYER_HARVEST_BLOCK`
+
+Игрок собирает урожай с блока. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_HARVEST_BLOCK`](../../resources/CP28.txt#L126)
+
 ### `on PLAYER_HORSE_JUMP`
 
 `on PLAYER_HORSE_JUMP`
@@ -9361,6 +10359,22 @@ UUID второго родителя в событии размножения.
 Игрок открывает инвентарь. Начальная цель — игрок.
 
 [`PLAYER_INVENTORY_OPEN`](../../resources/LLM.txt#L1269)
+
+### `on PLAYER_ITEM_COOLDOWN`
+
+`on PLAYER_ITEM_COOLDOWN`
+
+Предмет игрока получает перезарядку. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_ITEM_COOLDOWN`](../../resources/CP28.txt#L131)
+
+### `on PLAYER_ITEM_FRAME_CHANGE`
+
+`on PLAYER_ITEM_FRAME_CHANGE`
+
+Игрок изменяет содержимое рамки. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_ITEM_FRAME_CHANGE`](../../resources/CP28.txt#L136)
 
 ### `on PLAYER_ITEM_MEND`
 
@@ -9426,6 +10440,14 @@ UUID второго родителя в событии размножения.
 
 [`PLAYER_LEASH_ENTITY`](../../resources/LLM.txt#L1134)
 
+### `on PLAYER_LECTERN_PAGE_CHANGE`
+
+`on PLAYER_LECTERN_PAGE_CHANGE`
+
+Игрок перелистывает книгу на кафедре. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_LECTERN_PAGE_CHANGE`](../../resources/CP28.txt#L141)
+
 ### `on PLAYER_LEFT_CLICK`
 
 `on PLAYER_LEFT_CLICK`
@@ -9442,6 +10464,14 @@ UUID второго родителя в событии размножения.
 
 [`PLAYER_LEVEL_CHANGE`](../../resources/LLM.txt#L1184)
 
+### `on PLAYER_LOOM_PATTERN_SELECT`
+
+`on PLAYER_LOOM_PATTERN_SELECT`
+
+Игрок выбирает узор на ткацком станке. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_LOOM_PATTERN_SELECT`](../../resources/CP28.txt#L146)
+
 ### `on PLAYER_MANIPULATE_ARMOR_STAND`
 
 `on PLAYER_MANIPULATE_ARMOR_STAND`
@@ -9450,6 +10480,14 @@ UUID второго родителя в событии размножения.
 
 [`PLAYER_MANIPULATE_ARMOR_STAND`](../../resources/LLM.txt#L1373)
 
+### `on PLAYER_MAP_FILLED`
+
+`on PLAYER_MAP_FILLED`
+
+Игрок создаёт заполненную карту. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_MAP_FILLED`](../../resources/CP28.txt#L151)
+
 ### `on PLAYER_MOVE`
 
 `on PLAYER_MOVE`
@@ -9457,6 +10495,22 @@ UUID второго родителя в событии размножения.
 Игрок переместился. Начальная цель — игрок. Данные — `Event.oldLocation`, `Event.newLocation`. Событие можно отменить до ожидания.
 
 [`PLAYER_MOVE`](../../resources/LLM.txt#L1244)
+
+### `on PLAYER_NAME_ENTITY`
+
+`on PLAYER_NAME_ENTITY`
+
+Игрок называет сущность биркой. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_NAME_ENTITY`](../../resources/CP28.txt#L156)
+
+### `on PLAYER_OPEN_SIGN`
+
+`on PLAYER_OPEN_SIGN`
+
+Игрок открывает редактор таблички. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_OPEN_SIGN`](../../resources/CP28.txt#L161)
 
 ### `on PLAYER_PICKUP_EXPERIENCE`
 
@@ -9473,6 +10527,30 @@ UUID второго родителя в событии размножения.
 Игрок подбирает предмет. Начальная цель — игрок. Данные — `Event.item`. Событие можно отменить до ожидания.
 
 [`PLAYER_PICKUP_ITEM`](../../resources/LLM.txt#L1303)
+
+### `on PLAYER_PREPARE_ANVIL`
+
+`on PLAYER_PREPARE_ANVIL`
+
+Подготавливается результат обработки предмета на наковальне. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_PREPARE_ANVIL`](../../resources/CP28.txt#L166)
+
+### `on PLAYER_PREPARE_ENCHANT`
+
+`on PLAYER_PREPARE_ENCHANT`
+
+Подготавливаются варианты зачарования предмета. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_PREPARE_ENCHANT`](../../resources/CP28.txt#L171)
+
+### `on PLAYER_PREPARE_GRINDSTONE`
+
+`on PLAYER_PREPARE_GRINDSTONE`
+
+Подготавливается результат обработки предмета на точиле. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_PREPARE_GRINDSTONE`](../../resources/CP28.txt#L176)
 
 ### `on PLAYER_PROJECTILE_DAMAGE`
 
@@ -9522,6 +10600,30 @@ UUID второго родителя в событии размножения.
 
 [`PLAYER_RIGHT_CLICK_ENTITY`](../../resources/LLM.txt#L1125)
 
+### `on PLAYER_RIPTIDE`
+
+`on PLAYER_RIPTIDE`
+
+Игрок совершает рывок трезубцем. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_RIPTIDE`](../../resources/CP28.txt#L181)
+
+### `on PLAYER_SHEAR_BLOCK`
+
+`on PLAYER_SHEAR_BLOCK`
+
+Игрок использует ножницы на блоке. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_SHEAR_BLOCK`](../../resources/CP28.txt#L186)
+
+### `on PLAYER_SMITH_ITEM`
+
+`on PLAYER_SMITH_ITEM`
+
+Игрок создаёт предмет на кузнечном столе. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_SMITH_ITEM`](../../resources/CP28.txt#L191)
+
 ### `on PLAYER_SNEAK`
 
 `on PLAYER_SNEAK`
@@ -9538,6 +10640,30 @@ UUID второго родителя в событии размножения.
 
 [`PLAYER_SPRINT`](../../resources/LLM.txt#L1228)
 
+### `on PLAYER_START_SPECTATING`
+
+`on PLAYER_START_SPECTATING`
+
+Игрок начинает наблюдение за сущностью. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_START_SPECTATING`](../../resources/CP28.txt#L196)
+
+### `on PLAYER_STONECUTTER_SELECT`
+
+`on PLAYER_STONECUTTER_SELECT`
+
+Игрок выбирает предмет в камнерезе. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_STONECUTTER_SELECT`](../../resources/CP28.txt#L201)
+
+### `on PLAYER_STOP_SPECTATING`
+
+`on PLAYER_STOP_SPECTATING`
+
+Игрок прекращает наблюдение за сущностью. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_STOP_SPECTATING`](../../resources/CP28.txt#L206)
+
 ### `on PLAYER_STOP_SPRINT`
 
 `on PLAYER_STOP_SPRINT`
@@ -9545,6 +10671,14 @@ UUID второго родителя в событии размножения.
 Игрок прекратил бег. Начальная цель — игрок. Событие можно отменить до ожидания.
 
 [`PLAYER_STOP_SPRINT`](../../resources/LLM.txt#L1233)
+
+### `on PLAYER_STOP_USING_ITEM`
+
+`on PLAYER_STOP_USING_ITEM`
+
+Игрок прекращает использование предмета. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_STOP_USING_ITEM`](../../resources/CP28.txt#L211)
 
 ### `on PLAYER_SWAP_HANDS`
 
@@ -9569,6 +10703,14 @@ UUID второго родителя в событии размножения.
 Игрок получает урон от падения. Начальная цель — пострадавший игрок. Данные — `Event.damage`, `Event.finalDamage`, `Event.damageReason`. Событие можно отменить до ожидания.
 
 [`PLAYER_TAKE_FALL_DAMAGE`](../../resources/LLM.txt#L1392)
+
+### `on PLAYER_TAKE_LECTERN_BOOK`
+
+`on PLAYER_TAKE_LECTERN_BOOK`
+
+Игрок забирает книгу с кафедры. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLAYER_TAKE_LECTERN_BOOK`](../../resources/CP28.txt#L216)
 
 ### `on PLAYER_TAME_ENTITY`
 
@@ -9602,6 +10744,30 @@ UUID второго родителя в событии размножения.
 
 [`PLAYER_VOTE`](../../resources/LLM.txt#L1190)
 
+### `on PLOT_BEACON_ACTIVATE`
+
+`on PLOT_BEACON_ACTIVATE`
+
+Маяк активируется. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_BEACON_ACTIVATE`](../../resources/CP28.txt#L306)
+
+### `on PLOT_BEACON_DEACTIVATE`
+
+`on PLOT_BEACON_DEACTIVATE`
+
+Маяк деактивируется. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_BEACON_DEACTIVATE`](../../resources/CP28.txt#L311)
+
+### `on PLOT_BELL_RING`
+
+`on PLOT_BELL_RING`
+
+Колокол звонит. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_BELL_RING`](../../resources/CP28.txt#L316)
+
 ### `on PLOT_BLOCK_BREW`
 
 `on PLOT_BLOCK_BREW`
@@ -9626,6 +10792,14 @@ UUID второго родителя в событии размножения.
 
 [`PLOT_BLOCK_DISPENSE`](../../resources/LLM.txt#L1677)
 
+### `on PLOT_BLOCK_DISPENSE_LOOT`
+
+`on PLOT_BLOCK_DISPENSE_LOOT`
+
+Блок выдаёт награду. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_BLOCK_DISPENSE_LOOT`](../../resources/CP28.txt#L321)
+
 ### `on PLOT_BLOCK_EXP`
 
 `on PLOT_BLOCK_EXP`
@@ -9649,6 +10823,22 @@ UUID второго родителя в событии размножения.
 Блок исчезает или меняется естественным образом. Начальная цель — цель мира по умолчанию. Данные — `Event.block`, `Event.blockLocation`. Событие можно отменить до ожидания.
 
 [`PLOT_BLOCK_FADE`](../../resources/LLM.txt#L1580)
+
+### `on PLOT_BLOCK_FAILED_DISPENSE`
+
+`on PLOT_BLOCK_FAILED_DISPENSE`
+
+Раздатчик не смог выдать предмет. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_BLOCK_FAILED_DISPENSE`](../../resources/CP28.txt#L326)
+
+### `on PLOT_BLOCK_FERTILIZE`
+
+`on PLOT_BLOCK_FERTILIZE`
+
+Блок удобряется костной мукой. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_BLOCK_FERTILIZE`](../../resources/CP28.txt#L331)
 
 ### `on PLOT_BLOCK_FORM`
 
@@ -9706,6 +10896,30 @@ UUID второго родителя в событии размножения.
 
 [`PLOT_BREWING_STAND_FUEL`](../../resources/LLM.txt#L1638)
 
+### `on PLOT_BREWING_START`
+
+`on PLOT_BREWING_START`
+
+Зельеварка начинает варение. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_BREWING_START`](../../resources/CP28.txt#L336)
+
+### `on PLOT_CAMPFIRE_COOK`
+
+`on PLOT_CAMPFIRE_COOK`
+
+Костёр завершает приготовление. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_CAMPFIRE_COOK`](../../resources/CP28.txt#L341)
+
+### `on PLOT_CAMPFIRE_START_COOK`
+
+`on PLOT_CAMPFIRE_START_COOK`
+
+Костёр начинает приготовление. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_CAMPFIRE_START_COOK`](../../resources/CP28.txt#L346)
+
 ### `on PLOT_CAULDRON_LEVEL_CHANGE`
 
 `on PLOT_CAULDRON_LEVEL_CHANGE`
@@ -9714,6 +10928,22 @@ UUID второго родителя в событии размножения.
 
 [`PLOT_CAULDRON_LEVEL_CHANGE`](../../resources/LLM.txt#L1685)
 
+### `on PLOT_COMPOST_ITEM`
+
+`on PLOT_COMPOST_ITEM`
+
+Воронка заполняет компостер. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_COMPOST_ITEM`](../../resources/CP28.txt#L351)
+
+### `on PLOT_CRAFTER_CRAFT`
+
+`on PLOT_CRAFTER_CRAFT`
+
+Сборщик создаёт предмет. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_CRAFTER_CRAFT`](../../resources/CP28.txt#L356)
+
 ### `on PLOT_DATA_TRANSFER`
 
 `on PLOT_DATA_TRANSFER(channel: TEXT)`
@@ -9721,6 +10951,14 @@ UUID второго родителя в событии размножения.
 Плот получил данные по каналу, указанному в заголовке обработчика. Начальная цель — цель мира по умолчанию.
 
 [`PLOT_DATA_TRANSFER`](../../resources/LLM.txt#L1555)
+
+### `on PLOT_DISPENSE_ARMOR`
+
+`on PLOT_DISPENSE_ARMOR`
+
+Раздатчик надевает снаряжение на сущность. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_DISPENSE_ARMOR`](../../resources/CP28.txt#L361)
 
 ### `on PLOT_FURNACE_BURN`
 
@@ -9738,6 +10976,14 @@ UUID второго родителя в событии размножения.
 
 [`PLOT_FURNACE_SMELT`](../../resources/LLM.txt#L1715)
 
+### `on PLOT_FURNACE_START_SMELT`
+
+`on PLOT_FURNACE_START_SMELT`
+
+Печь начинает переплавку. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_FURNACE_START_SMELT`](../../resources/CP28.txt#L366)
+
 ### `on PLOT_INVENTORY_MOVE_ITEM`
 
 `on PLOT_INVENTORY_MOVE_ITEM`
@@ -9753,6 +10999,22 @@ UUID второго родителя в событии размножения.
 Листва опадает. Начальная цель — цель мира по умолчанию. Событие можно отменить до ожидания.
 
 [`PLOT_LEAVES_DECAY`](../../resources/LLM.txt#L1605)
+
+### `on PLOT_LOOT_GENERATE`
+
+`on PLOT_LOOT_GENERATE`
+
+В контейнере создаются предметы по таблице добычи. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_LOOT_GENERATE`](../../resources/CP28.txt#L371)
+
+### `on PLOT_MOISTURE_CHANGE`
+
+`on PLOT_MOISTURE_CHANGE`
+
+Изменяется влажность грядки. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_MOISTURE_CHANGE`](../../resources/CP28.txt#L376)
 
 ### `on PLOT_NOTE_PLAY`
 
@@ -9786,6 +11048,38 @@ UUID второго родителя в событии размножения.
 
 [`PLOT_PORTAL_CREATE`](../../resources/LLM.txt#L1665)
 
+### `on PLOT_REDSTONE_CHANGE`
+
+`on PLOT_REDSTONE_CHANGE`
+
+Изменяется сила сигнала редстоуна. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_REDSTONE_CHANGE`](../../resources/CP28.txt#L381)
+
+### `on PLOT_SCULK_BLOOM`
+
+`on PLOT_SCULK_BLOOM`
+
+Катализатор распространяет скалк. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_SCULK_BLOOM`](../../resources/CP28.txt#L386)
+
+### `on PLOT_SCULK_RECEIVE_VIBRATION`
+
+`on PLOT_SCULK_RECEIVE_VIBRATION`
+
+Скалк получает вибрацию. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_SCULK_RECEIVE_VIBRATION`](../../resources/CP28.txt#L391)
+
+### `on PLOT_SHEAR_ENTITY`
+
+`on PLOT_SHEAR_ENTITY`
+
+Раздатчик стрижёт сущность. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_SHEAR_ENTITY`](../../resources/CP28.txt#L396)
+
 ### `on PLOT_SIGN_CHANGE`
 
 `on PLOT_SIGN_CHANGE`
@@ -9794,6 +11088,14 @@ UUID второго родителя в событии размножения.
 
 [`PLOT_SIGN_CHANGE`](../../resources/LLM.txt#L1693)
 
+### `on PLOT_SPONGE_ABSORB`
+
+`on PLOT_SPONGE_ABSORB`
+
+Губка впитывает воду. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_SPONGE_ABSORB`](../../resources/CP28.txt#L401)
+
 ### `on PLOT_STRUCTURE_GROW`
 
 `on PLOT_STRUCTURE_GROW`
@@ -9801,6 +11103,38 @@ UUID второго родителя в событии размножения.
 В мире растёт дерево или другая структура. Начальная цель — цель мира по умолчанию. Данные — `Event.block`, `Event.blockLocation`, `Event.treeType`. Событие можно отменить до ожидания.
 
 [`PLOT_STRUCTURE_GROW`](../../resources/LLM.txt#L1612)
+
+### `on PLOT_TARGET_HIT`
+
+`on PLOT_TARGET_HIT`
+
+Снаряд попадает в мишень. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_TARGET_HIT`](../../resources/CP28.txt#L406)
+
+### `on PLOT_TNT_PRIME`
+
+`on PLOT_TNT_PRIME`
+
+Динамит активируется. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_TNT_PRIME`](../../resources/CP28.txt#L411)
+
+### `on PLOT_VAULT_DISPLAY_ITEM`
+
+`on PLOT_VAULT_DISPLAY_ITEM`
+
+Хранилище меняет показываемый предмет. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_VAULT_DISPLAY_ITEM`](../../resources/CP28.txt#L416)
+
+### `on PLOT_VAULT_STATE_CHANGE`
+
+`on PLOT_VAULT_STATE_CHANGE`
+
+Хранилище меняет состояние. Начальная цель, отменяемость и доступные значения ещё не подтверждены.
+
+[`PLOT_VAULT_STATE_CHANGE`](../../resources/CP28.txt#L421)
 
 ### `on PLOT_WORLD_STARTS`
 
